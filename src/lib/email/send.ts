@@ -20,6 +20,12 @@ function smtpConfig() {
   };
 }
 
+// Last SMTP failure (code + server reply), for /api/health. No secrets.
+const g = globalThis as { __ggLastEmailError?: string | null };
+export function lastEmailError() {
+  return g.__ggLastEmailError ?? null;
+}
+
 export function isEmailConfigured() {
   return smtpConfig() !== null;
 }
@@ -49,6 +55,8 @@ export async function sendEmail(input: {
     return { ok: true };
   } catch (err) {
     console.error("[email failed]", err);
+    const e = err as { code?: string; responseCode?: number; response?: string; message?: string };
+    g.__ggLastEmailError = `${new Date().toISOString()} ${e.code ?? ""} ${e.responseCode ?? ""} ${(e.response ?? e.message ?? "").slice(0, 160)}`;
     return { ok: false, error: "The mail server rejected or could not send the message." };
   }
 }
