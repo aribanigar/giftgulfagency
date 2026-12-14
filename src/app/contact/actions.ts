@@ -1,7 +1,7 @@
 "use server";
 
 import { buildLead, isLeadsStoreConfigured, persistLead, type NewLead } from "@/lib/leads";
-import { notifyNewEnquiry } from "@/lib/notify";
+import { ADMIN_NOTIFY_EMAIL, sendEmail } from "@/lib/email/send";
 import { QUICK_QUOTE_CITIES } from "@/lib/quick-quote";
 
 export type ContactResult =
@@ -83,10 +83,65 @@ export async function submitContactAction(
   return saveAndNotify(data);
 }
 
+const esc = (v: string) =>
+  v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/**
+ * Email the enquiry to the team inbox (ADMIN_NOTIFY_EMAIL) and, when Redis is
+ * configured, save it as a lead too. It counts as received if either worked.
+ */
 async function saveAndNotify(data: NewLead): Promise<ContactResult> {
   const lead = buildLead(data);
-  const events = await notifyNewEnquiry(lead);
-  lead.emails = events;
+
+  const rows: [string, string][] = [
+    ["Reference", lead.ref],
+    ["Name", data.name],
+    ["Company", data.company],
+    ["Email", data.email],
+    ["Phone / WhatsApp", data.phone],
+    ["Service", data.service],
+    ["Location", data.city],
+    ["What they need", data.item],
+    ["Quantity", data.quantity],
+    ["Size / specs", data.size],
+    ["Budget", data.budget],
+    ["Needed by", data.deadline],
+    ["Installation", data.installation],
+    ["Artwork", data.artwork],
+    ["Contact by", data.contactMethod],
+    ["Sent from page", data.source ?? ""],
+  ];
+  const table = rows
+    .filter(([, v]) => v)
+    .map(
+      ([k, v]) =>
+        `<tr><td style="padding:6px 12px 6px 0;color:#666;vertical-align:top">${esc(k)}</td><td style="padding:6px 0"><b>${esc(v)}</b></td></tr>`,
+    )
+    .join("");
+  const html = `<div style="font-family:Arial,sans-serif;font-size:14px;color:#111">
+<h2 style="margin:0 0 12px">New website enquiry</h2>
+<table style="border-collapse:collapse">${table}</table>
+${data.message ? `<p style="margin:16px 0 4px;color:#666">Project details</p><p style="white-space:pre-wrap;margin:0">${esc(data.message)}</p>` : ""}
+<p style="margin-top:20px;color:#888;font-size:12px">Reply to this email to answer ${esc(data.name)} directly.</p>
+</div>`;
+
+  const sent = await sendEmail({
+    to: ADMIN_NOTIFY_EMAIL,
+    subject: `New enquiry ${lead.ref}: ${data.item || data.service} from ${data.name}`,
+    html,
+    replyTo: data.email,
+  });
+
+  if (!sent.ok) console.error("[enquiry email failed]", lead.ref, sent.error);
+  lead.emails = [
+    {
+      kind: "enquiry-admin",
+      to: ADMIN_NOTIFY_EMAIL,
+      at: new Date().toISOString(),
+      ok: sent.ok,
+      ...(sent.ok ? {} : { error: sent.error }),
+    },
+  ];
 
   let saved = false;
   if (isLeadsStoreConfigured()) {
@@ -94,13 +149,11 @@ async function saveAndNotify(data: NewLead): Promise<ContactResult> {
       await persistLead(lead);
       saved = true;
     } catch (err) {
-      console.error("[lead save failed]", err);
+      console.error("[lead save failed]", lead.ref, err);
     }
   }
 
-  const adminEmailed = events.some((e) => e.kind === "enquiry-admin" && e.ok);
-  // The enquiry counts as received only if the team can actually see it.
-  if (!saved && !adminEmailed) {
+  if (!sent.ok && !saved) {
     return {
       ok: false,
       error:
@@ -108,11 +161,7 @@ async function saveAndNotify(data: NewLead): Promise<ContactResult> {
     };
   }
 
-  return {
-    ok: true,
-    ref: lead.ref,
-    emailedCustomer: events.some((e) => e.kind === "enquiry-customer" && e.ok),
-  };
+  return { ok: true, ref: lead.ref, emailedCustomer: false };
 }
 
 
