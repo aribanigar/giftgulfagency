@@ -34,7 +34,8 @@ export async function createSession() {
 
 export async function destroySession() {
   const store = await cookies();
-  store.delete(COOKIE_NAME);
+  // Must match the path the cookie was set with, or the browser keeps it.
+  store.delete({ name: COOKIE_NAME, path: "/admin" });
 }
 
 export async function isAuthenticated() {

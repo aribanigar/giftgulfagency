@@ -6,6 +6,7 @@ import {
   createSession,
   destroySession,
   isAdminConfigured,
+  isAuthenticated,
 } from "@/lib/admin-auth";
 import { updateSettings, type SiteSettings } from "@/lib/settings";
 
@@ -38,6 +39,7 @@ export async function updateSettingsAction(
   _prev: ActionResult | null,
   formData: FormData,
 ): Promise<ActionResult> {
+  if (!(await isAuthenticated())) return { ok: false, error: "Not signed in." };
   const field = (name: string) => String(formData.get(name) ?? "").trim();
 
   const partial: Partial<SiteSettings> = {
