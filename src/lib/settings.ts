@@ -1,4 +1,4 @@
-import { Redis } from "@upstash/redis";
+import { getRedis, isRedisConfigured } from "@/lib/redis";
 import { unstable_cache, updateTag } from "next/cache";
 
 export type SocialLinks = {
@@ -44,24 +44,8 @@ export const defaultSettings: SiteSettings = {
 const SETTINGS_KEY = "gifts-gulf:site-settings";
 const SETTINGS_TAG = "site-settings";
 
-// Vercel's Redis/Upstash marketplace integration can inject either naming
-// convention depending on when it was connected. Support both.
-function redisEnv() {
-  const url =
-    process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
-  const token =
-    process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
-  return url && token ? { url, token } : null;
-}
-
 export function isSettingsStoreConfigured() {
-  return redisEnv() !== null;
-}
-
-function getRedis() {
-  const env = redisEnv();
-  if (!env) return null;
-  return new Redis(env);
+  return isRedisConfigured();
 }
 
 const readSettings = unstable_cache(

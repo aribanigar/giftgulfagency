@@ -3,6 +3,7 @@
 import { buildLead, isLeadsStoreConfigured, persistLead, type NewLead } from "@/lib/leads";
 import { ADMIN_NOTIFY_EMAIL, sendEmail } from "@/lib/email/send";
 import { QUICK_QUOTE_CITIES } from "@/lib/quick-quote";
+import { rateLimit } from "@/lib/rate-limit";
 
 export type ContactResult =
   | { ok: true; ref: string; emailedCustomer: boolean }
@@ -91,6 +92,12 @@ const esc = (v: string) =>
  * configured, save it as a lead too. It counts as received if either worked.
  */
 async function saveAndNotify(data: NewLead): Promise<ContactResult> {
+  if (!(await rateLimit("enquiry", 6, 60 * 60))) {
+    return {
+      ok: false,
+      error: "We've received several enquiries from you already. Please email or call us directly.",
+    };
+  }
   const lead = buildLead(data);
 
   const rows: [string, string][] = [

@@ -1,5 +1,5 @@
 import { randomBytes, randomUUID } from "crypto";
-import { Redis } from "@upstash/redis";
+import { getRedis, isRedisConfigured } from "@/lib/redis";
 
 export const LEAD_STATUSES = ["new", "contacted", "quoted", "won", "lost"] as const;
 export type LeadStatus = (typeof LEAD_STATUSES)[number];
@@ -60,22 +60,8 @@ export type NewLead = Omit<
 
 const LEADS_KEY = "gifts-gulf:leads:v2";
 
-// Same Upstash env var lookup as settings.ts: the Vercel Marketplace Redis
-// integration can inject either naming convention.
-function redisEnv() {
-  const url = process.env.KV_REST_API_URL ?? process.env.UPSTASH_REDIS_REST_URL;
-  const token =
-    process.env.KV_REST_API_TOKEN ?? process.env.UPSTASH_REDIS_REST_TOKEN;
-  return url && token ? { url, token } : null;
-}
-
 export function isLeadsStoreConfigured() {
-  return redisEnv() !== null;
-}
-
-function getRedis() {
-  const env = redisEnv();
-  return env ? new Redis(env) : null;
+  return isRedisConfigured();
 }
 
 function parse(raw: unknown): Lead | null {
