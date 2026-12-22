@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminConfigured, isAuthenticated } from "@/lib/admin-auth";
 import { LEAD_STATUSES, getLeads, isLeadsStoreConfigured } from "@/lib/leads";
-import { ADMIN_NOTIFY_EMAIL, isEmailConfigured } from "@/lib/email/send";
+import { ADMIN_NOTIFY_EMAIL, isEmailConfigured, lastEmailError } from "@/lib/email/send";
 import { serviceLabel } from "@/lib/email/templates";
 import { LoginForm } from "./login-form";
 import { AdminShell, StatusBadge } from "./admin-shell";
@@ -83,6 +83,9 @@ export default async function AdminPage({
           Email isn&apos;t set up. Add SMTP_USER and SMTP_PASS in Vercel environment
           variables to send admin alerts and customer emails.
         </Notice>
+      ) : null}
+      {lastEmailError() ? (
+        <Notice tone="red">Last email failure on this server: {lastEmailError()}</Notice>
       ) : null}
 
       <div className="mb-6 flex flex-wrap gap-2 text-sm">
