@@ -1,4 +1,4 @@
-import { randomBytes, randomUUID } from "crypto";
+import { randomBytes, randomUUID, timingSafeEqual } from "crypto";
 import { getRedis, isRedisConfigured } from "@/lib/redis";
 
 export const LEAD_STATUSES = ["new", "contacted", "quoted", "won", "lost"] as const;
@@ -126,4 +126,33 @@ export async function updateLead(
 
 export function newQuoteToken() {
   return randomBytes(16).toString("hex");
+}
+
+/** Constant-time check of the secret token in a customer's quote link. */
+export function quoteTokenMatches(quote: Quote, token: string | undefined) {
+  if (!token) return false;
+  const a = Buffer.from(quote.token);
+  const b = Buffer.from(token);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+/** validUntil is a YYYY-MM-DD date; the quote holds through that day, Gulf time. */
+export function isQuoteExpired(quote: Quote, now = new Date()) {
+  const end = new Date(`${quote.validUntil}T23:59:59+04:00`);
+  return !Number.isNaN(end.getTime()) && now > end;
+}
+
+/**
+ * Claims the one-time "accept" for a quote token. Returns false if it was
+ * already claimed, so a double click or two tabs can't accept (and email)
+ * twice.
+ */
+export async function claimQuoteAcceptance(id: string, token: string) {
+  const redis = getRedis();
+  if (!redis) return false;
+  const res = await redis.set(`gifts-gulf:quote-accepted:${id}:${token}`, "1", {
+    nx: true,
+    ex: 60 * 60 * 24 * 365,
+  });
+  return res === "OK";
 }

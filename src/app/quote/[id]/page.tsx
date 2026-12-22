@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getLead } from "@/lib/leads";
+import { getLead, isQuoteExpired, quoteTokenMatches } from "@/lib/leads";
 import { formatMoney } from "@/lib/email/templates";
 import { Button } from "@/components/ui/button";
 import { acceptQuoteAction } from "./actions";
@@ -22,7 +22,7 @@ export default async function QuotePage({
   const [{ id }, { t }] = await Promise.all([params, searchParams]);
   const lead = await getLead(id);
   const q = lead?.quote;
-  if (!lead || !q || !t || q.token !== t) notFound();
+  if (!lead || !q || !t || !quoteTokenMatches(q, t)) notFound();
 
   const vat = q.vat === "excluded" ? "Excluding VAT" : q.vat === "included" ? "Including VAT" : "";
 
@@ -45,6 +45,10 @@ export default async function QuotePage({
       {q.acceptedAt ? (
         <p className="mt-8 rounded-[var(--radius-md)] bg-green-50 p-4 text-sm font-medium text-green-800">
           Thank you. You accepted this quote and our team will be in touch to get started.
+        </p>
+      ) : isQuoteExpired(q) ? (
+        <p className="mt-8 rounded-[var(--radius-md)] bg-amber-50 p-4 text-sm font-medium text-amber-800">
+          This quote expired on {q.validUntil}. Reply to the quote email and we will send you an updated one.
         </p>
       ) : (
         <form action={acceptQuoteAction.bind(null, lead.id, t)} className="mt-8">
