@@ -4,10 +4,11 @@ import { ContactForm } from "./contact-form";
 import { siteConfig } from "@/lib/site-config";
 import { getSettings } from "@/lib/settings";
 import { heroPhoto } from "@/lib/photos";
+import { PageSchema } from "@/components/page-schema";
 
 const contactTitle = "Contact Gifts Gulf Advertising | Printing in UAE & Qatar";
 const contactDescription =
-  "Get in touch with Gifts Gulf Advertising for printing, signages, events & exhibitions, packaging, gift items and social media across Dubai, Abu Dhabi, Sharjah and Doha.";
+  "Request a quote from Gifts Gulf Advertising for printing, signage, exhibitions, packaging, gift items and social media in Dubai, Abu Dhabi, Sharjah and Doha.";
 
 export const metadata: Metadata = {
   title: contactTitle,
@@ -33,6 +34,7 @@ export default async function ContactPage() {
 
   return (
     <div>
+      <PageSchema type="ContactPage" name={"Contact Gifts Gulf Advertising"} description={contactDescription} path="/contact" />
       <PageHero
         crumbs={[{ name: "Home", href: "/" }, { name: "Contact" }]}
         eyebrow="Get a quote"

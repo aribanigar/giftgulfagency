@@ -11,7 +11,7 @@ import {
   SectionIntro,
 } from "@/components/editorial";
 import { sections, capabilityBlogSlug, type Section } from "@/lib/site-data";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, pageTitle } from "@/lib/site-config";
 import { faqPageSchema, serviceSchema, breadcrumbSchema } from "@/lib/schema";
 import { sectionHeroGalleries } from "@/lib/photos";
 import { productsForSection } from "@/lib/products";
@@ -258,7 +258,7 @@ export function SectionPage({ section }: { section: Section }) {
 }
 
 export function sectionMetadata(section: Section) {
-  const title = `${section.name} Company in Dubai & Qatar | Gifts Gulf Advertising`;
+  const title = pageTitle(`${section.name} Company in Dubai & Qatar`);
   const description = section.metaDescription;
   const image = sectionHeroGalleries[section.slug]?.[0];
   return {

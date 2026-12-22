@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, pageTitle } from "@/lib/site-config";
 import { getSettings } from "@/lib/settings";
 import { PageHero } from "@/components/editorial";
+import { PageSchema } from "@/components/page-schema";
 
 export const metadata: Metadata = {
-  title: "Terms | Gifts Gulf Advertising",
+  title: pageTitle("Terms"),
   description:
     "The terms that apply to using the Gifts Gulf Advertising website.",
   alternates: { canonical: `${siteConfig.url}/terms` },
@@ -15,6 +16,7 @@ export default async function TermsPage() {
 
   return (
     <div>
+      <PageSchema type="WebPage" name={"Terms"} description={String(metadata.description)} path="/terms" />
       <PageHero
         size="md"
         crumbs={[{ name: "Home", href: "/" }, { name: "Terms" }]}

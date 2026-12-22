@@ -4,7 +4,7 @@ import { GuideContent } from "@/components/guide-content";
 import { JsonLd } from "@/components/json-ld";
 import { ArrowLink, Container, HairlineLinks, PageHero, SectionIntro } from "@/components/editorial";
 import { getSection } from "@/lib/site-data";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, pageTitle } from "@/lib/site-config";
 import { breadcrumbSchema, faqPageSchema, productSchema } from "@/lib/schema";
 import { getTopic, type Topic } from "@/lib/topics";
 import { citiesForTopic } from "@/lib/topic-city";
@@ -145,7 +145,7 @@ export function TopicPage({ topic }: { topic: Topic }) {
 }
 
 export function topicMetadata(topic: Topic) {
-  const title = `${topic.seoTitle} | Gifts Gulf Advertising`;
+  const title = pageTitle(`${topic.seoTitle}`);
   const url = `${siteConfig.url}/${topic.slug}`;
   return {
     title,

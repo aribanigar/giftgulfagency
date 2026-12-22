@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { Container, HairlineLinks, PageHero } from "@/components/editorial";
 import { JsonLd } from "@/components/json-ld";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, pageTitle } from "@/lib/site-config";
 import { breadcrumbSchema } from "@/lib/schema";
 import { topics, topicsByCategory } from "@/lib/topics";
 import { EnquiryBand } from "@/components/enquiry-band";
 
-const title = "Advertising & Printing Directory | Gifts Gulf Advertising";
+const title = pageTitle("Advertising & Printing Directory");
 const description =
   "Guides to signage, displays, exhibition stands, printing, stickers, apparel, packaging and retail branding across the UAE, Qatar and the GCC.";
 

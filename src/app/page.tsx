@@ -20,7 +20,7 @@ import { featurePhotos, homeHeroGallery, sectionHeroGalleries } from "@/lib/phot
 import { EnquiryBand } from "@/components/enquiry-band";
 
 const homeTitle =
-  "Advertising Agency & Signage Company in UAE & Qatar | Gifts Gulf Advertising";
+  "Gifts Gulf Advertising | Signage & Printing in UAE & Qatar";
 const homeDescription =
   "Printing, signages, events & exhibitions, packaging, gift items and social media, one partner across Dubai, Abu Dhabi, Sharjah and Doha.";
 

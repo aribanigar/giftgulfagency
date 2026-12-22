@@ -3,13 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { sections } from "@/lib/site-data";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, pageTitle } from "@/lib/site-config";
 import { sectionHeroGalleries, sectionPhotos, heroPhoto } from "@/lib/photos";
 import { Reveal } from "@/components/reveal";
 import { Container, PageHero } from "@/components/editorial";
 import { EnquiryBand } from "@/components/enquiry-band";
+import { PageSchema } from "@/components/page-schema";
 
-const portfolioTitle = "Portfolio | Gifts Gulf Advertising";
+const portfolioTitle = pageTitle("Portfolio");
 const portfolioDescription =
   "Work across printing, signages, events and exhibitions, packaging, gift items and social media for clients in the UAE and Qatar.";
 
@@ -34,6 +35,7 @@ export const metadata: Metadata = {
 export default function PortfolioPage() {
   return (
     <div>
+      <PageSchema type="CollectionPage" name={"Portfolio"} description={portfolioDescription} path="/portfolio" />
       <PageHero
         photos={[heroPhoto("events-exhibitions")]}
         crumbs={[{ name: "Home", href: "/" }, { name: "Work" }]}

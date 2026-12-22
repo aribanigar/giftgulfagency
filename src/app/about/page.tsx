@@ -8,10 +8,11 @@ import { markets, sections } from "@/lib/site-data";
 import { siteConfig } from "@/lib/site-config";
 import { featurePhotos, sectionHeroGalleries } from "@/lib/photos";
 import { EnquiryBand } from "@/components/enquiry-band";
+import { PageSchema } from "@/components/page-schema";
 
-const aboutTitle = "About Gifts Gulf Advertising | Printing, Signage & Events Partner";
+const aboutTitle = "About Gifts Gulf Advertising | Printing & Signage Partner";
 const aboutDescription =
-  "Gifts Gulf Advertising builds printing, signage, event & exhibition stands, packaging and gift items for businesses across the UAE and Qatar, one brief, one team, one delivery.";
+  "Gifts Gulf Advertising handles printing, signage, exhibition stands, packaging and gift items for businesses across the UAE and Qatar: one brief, one team.";
 
 export const metadata: Metadata = {
   title: aboutTitle,
@@ -61,6 +62,7 @@ const values = [
 export default function AboutPage() {
   return (
     <div>
+      <PageSchema type="AboutPage" name={"About Gifts Gulf Advertising"} description={aboutDescription} path="/about" />
       <PageHero
         photos={aboutHeroGallery}
         crumbs={[{ name: "Home", href: "/" }, { name: "About" }]}

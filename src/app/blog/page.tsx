@@ -5,11 +5,12 @@ import { blogCategories, blogPosts } from "@/lib/blog-data";
 import { BlogCover, blogPhotoId } from "@/components/blog-cover";
 import { BlogBrowser, type BlogCard } from "./blog-browser";
 import { heroPhoto, wide } from "@/lib/photos";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, pageTitle } from "@/lib/site-config";
 import { Container, PageHero } from "@/components/editorial";
 import { EnquiryBand } from "@/components/enquiry-band";
+import { PageSchema } from "@/components/page-schema";
 
-const blogTitle = "Blog | Signage, Printing, Packaging & Digital Guides | Gifts Gulf Advertising";
+const blogTitle = pageTitle("Blog | Signage, Printing, Packaging & Digital Guides");
 const blogDescription =
   "Practical, factual guides on signage, printing, packaging, corporate gifting, social media, websites and SEO for businesses in the UAE and Qatar.";
 
@@ -52,6 +53,7 @@ export default function BlogIndexPage() {
 
   return (
     <div>
+      <PageSchema type="CollectionPage" name={"Blog"} description={blogDescription} path="/blog" />
       <PageHero
         crumbs={[{ name: "Home", href: "/" }, { name: "Insights" }]}
         eyebrow="Insights"

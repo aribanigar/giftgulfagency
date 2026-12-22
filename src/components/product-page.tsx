@@ -3,7 +3,7 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import { JsonLd } from "@/components/json-ld";
 import { ArrowLink, Container, FactGrid, HairlineLinks, PageHero, SectionIntro } from "@/components/editorial";
 import { getSection } from "@/lib/site-data";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, pageTitle } from "@/lib/site-config";
 import { faqPageSchema, productSchema, breadcrumbSchema } from "@/lib/schema";
 import { productsForSection, type Product } from "@/lib/products";
 import { topicsForSection } from "@/lib/topics";
@@ -149,7 +149,7 @@ export function ProductPage({ product }: { product: Product }) {
 }
 
 export function productMetadata(product: Product) {
-  const title = `${product.name} in the UAE & Qatar | Gifts Gulf Advertising`;
+  const title = pageTitle(`${product.name} in the UAE & Qatar`);
   return {
     title,
     description: product.metaDescription,

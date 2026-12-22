@@ -2,12 +2,12 @@ import { FaqAccordion } from "@/components/faq-accordion";
 import { GuideContent } from "@/components/guide-content";
 import { JsonLd } from "@/components/json-ld";
 import { ArrowLink, Container, PageHero, SectionIntro } from "@/components/editorial";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, pageTitle } from "@/lib/site-config";
 import { getSection } from "@/lib/site-data";
 import { PageSidebar } from "@/components/sidebar/page-sidebar";
 import { quoteCityFor } from "@/lib/quick-quote";
 import { guideLinks, placeLinks } from "@/lib/related-links";
-import { breadcrumbSchema, faqPageSchema } from "@/lib/schema";
+import { breadcrumbSchema, faqPageSchema, topicCitySchema } from "@/lib/schema";
 import { citiesForTopic, topicsForCity, type TopicCityPage } from "@/lib/topic-city";
 
 export function TopicCityView({ page }: { page: TopicCityPage }) {
@@ -19,17 +19,14 @@ export function TopicCityView({ page }: { page: TopicCityPage }) {
   return (
     <div>
       <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Service",
-          "@id": `${url}#service`,
+        data={topicCitySchema({
+          url,
           name: page.h1,
           serviceType: topic.name,
           description: page.metaDescription,
-          provider: { "@type": "Organization", "@id": `${siteConfig.url}/#organization`, name: siteConfig.name, url: siteConfig.url },
-          areaServed: { "@type": "City", name: city.city, containedInPlace: { "@type": "Country", name: city.country } },
-          url,
-        }}
+          city: city.city,
+          country: city.country,
+        })}
       />
       <JsonLd data={faqPageSchema(page.faqs)} />
       <JsonLd
@@ -109,7 +106,7 @@ export function TopicCityView({ page }: { page: TopicCityPage }) {
 }
 
 export function topicCityMetadata(page: TopicCityPage) {
-  const title = `${page.seoTitle} | Gifts Gulf Advertising`;
+  const title = pageTitle(`${page.seoTitle}`);
   const url = `${siteConfig.url}${page.path}`;
   return {
     title,

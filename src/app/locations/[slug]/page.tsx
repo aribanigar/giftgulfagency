@@ -10,7 +10,7 @@ import { placesForCity } from "@/lib/places";
 import { PageSidebar } from "@/components/sidebar/page-sidebar";
 import { quoteCityFor } from "@/lib/quick-quote";
 import { guideLinks, locationLinks } from "@/lib/related-links";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, pageTitle } from "@/lib/site-config";
 import { locationSchema, faqPageSchema, breadcrumbSchema } from "@/lib/schema";
 
 export function generateStaticParams() {
@@ -25,7 +25,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const location = getLocation(slug);
   if (!location) return {};
-  const title = `Printing & Signage Company in ${location.city} | Gifts Gulf Advertising`;
+  const title = pageTitle(`Printing & Signage Company in ${location.city}`);
   const description = location.blurb;
   return {
     title,

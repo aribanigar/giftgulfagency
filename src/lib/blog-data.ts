@@ -23,6 +23,8 @@ export type BlogPost = {
   coverStat?: string;
   readTime: string;
   publishedAt: string;
+  /** Last real content change (YYYY-MM-DD). Omit until the post is revised. */
+  updatedAt?: string;
   relatedSectionSlug?: string;
   /** One- or two-sentence direct answer shown at the top, for readers and answer engines. */
   quickAnswer?: string;
@@ -3516,7 +3518,7 @@ const corePosts: BlogPost[] = [
     slug: "office-fit-out-cost-guide-dubai",
     title: "Office fit-out cost in Dubai and Abu Dhabi: what actually drives the price",
     metaDescription:
-      "What drives office fit-out cost in Dubai and Abu Dhabi: shell condition, MEP scope, finishes and approvals, with what to ask a contractor for before comparing quotes.",
+      "What drives office fit-out cost in Dubai and Abu Dhabi: shell condition, MEP scope, finishes and approvals, and what to ask contractors before comparing quotes.",
     category: "Fit-Out",
     excerpt:
       "Two fit-out quotes for the same square footage can differ by double. Here's what's usually driving the gap.",
@@ -3588,7 +3590,7 @@ const corePosts: BlogPost[] = [
     slug: "fit-out-contractor-vs-interior-designer",
     title: "Fit-out contractor vs interior designer: who does what, and why it matters",
     metaDescription:
-      "The difference between a fit-out contractor and an interior designer, what each is responsible for, and why a turnkey fit-out avoids the gap between design intent and construction.",
+      "Fit-out contractor or interior designer: what each is responsible for, and how a turnkey fit-out closes the gap between design intent and construction.",
     category: "Fit-Out",
     excerpt:
       "One plans the space. One builds it. Knowing where that line sits avoids the most common source of fit-out delays.",
@@ -3655,7 +3657,7 @@ const corePosts: BlogPost[] = [
     slug: "retail-fit-out-timeline-guide",
     title: "Retail fit-out timeline: from lease signing to opening day",
     metaDescription:
-      "A realistic retail fit-out timeline from lease signing to opening day, including mall or landlord approval, joinery lead time and signage, for stores in the UAE and Qatar.",
+      "A realistic retail fit-out timeline from lease signing to opening day: mall or landlord approval, joinery lead time and signage, for UAE and Qatar stores.",
     category: "Fit-Out",
     excerpt:
       "Retail fit-out has less flexibility on timing than office fit-out, since rent and a fixed opening date are both running against it.",

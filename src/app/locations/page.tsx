@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Container, HairlineLinks, PageHero } from "@/components/editorial";
 import { locations } from "@/lib/locations";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, pageTitle } from "@/lib/site-config";
 import { EnquiryBand } from "@/components/enquiry-band";
+import { PageSchema } from "@/components/page-schema";
 
-const title = "Locations We Serve Across the GCC | Gifts Gulf Advertising";
+const title = pageTitle("Locations We Serve Across the GCC");
 const description =
   "Printing, signage, exhibitions, packaging, gifting and social media delivered across the UAE, Qatar, Saudi Arabia, Kuwait, Bahrain and Oman.";
 
@@ -24,6 +25,7 @@ export default function LocationsPage() {
 
   return (
     <div>
+      <PageSchema type="CollectionPage" name={"Locations"} description={description} path="/locations" />
       <PageHero
         crumbs={[{ name: "Home", href: "/" }, { name: "Locations" }]}
         eyebrow="Locations"

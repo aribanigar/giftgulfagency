@@ -13,7 +13,7 @@ import { getTopic, type Topic } from "@/lib/topics";
 import { getProduct, type Product } from "@/lib/products";
 import { PageSidebar } from "@/components/sidebar/page-sidebar";
 import { cityLinksForTopic, guideLinks, serviceLinks, topicLinks } from "@/lib/related-links";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, pageTitle } from "@/lib/site-config";
 import { getSection } from "@/lib/site-data";
 import { articleSchema, faqPageSchema, breadcrumbSchema } from "@/lib/schema";
 
@@ -32,7 +32,7 @@ export async function generateMetadata({
   const id = blogPhotoId(post);
   const image = id ? heroPhoto(id) : undefined;
   return {
-    title: `${post.title} | Gifts Gulf Advertising`,
+    title: pageTitle(`${post.title}`),
     description: post.metaDescription,
     alternates: { canonical: `${siteConfig.url}/blog/${post.slug}` },
     openGraph: {

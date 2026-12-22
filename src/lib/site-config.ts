@@ -30,3 +30,16 @@ export const siteConfig = {
     "Muscat",
   ],
 };
+
+/**
+ * Page <title> with the brand suffix, kept within ~60 characters so Google
+ * shows it whole: the full name if it fits, the short name if that fits,
+ * otherwise the page's own title alone (the brand is still in og:site_name
+ * and the Organization markup).
+ */
+export function pageTitle(base: string) {
+  const full = `${base} | ${siteConfig.name}`;
+  if (full.length <= 60) return full;
+  const short = `${base} | Gifts Gulf`;
+  return short.length <= 60 ? short : base;
+}

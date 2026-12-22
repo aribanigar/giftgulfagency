@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, pageTitle } from "@/lib/site-config";
 import { getSettings } from "@/lib/settings";
 import { PageHero } from "@/components/editorial";
+import { PageSchema } from "@/components/page-schema";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Gifts Gulf Advertising",
+  title: pageTitle("Privacy Policy"),
   description:
     "How Gifts Gulf Advertising collects and uses information submitted through this website.",
   alternates: { canonical: `${siteConfig.url}/privacy` },
@@ -15,6 +16,7 @@ export default async function PrivacyPage() {
 
   return (
     <div>
+      <PageSchema type="WebPage" name={"Privacy Policy"} description={String(metadata.description)} path="/privacy" />
       <PageHero
         size="md"
         crumbs={[{ name: "Home", href: "/" }, { name: "Privacy" }]}

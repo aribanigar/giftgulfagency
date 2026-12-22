@@ -70,9 +70,8 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [featurePhotos.heroSkyline],
   },
-  alternates: {
-    canonical: siteConfig.url,
-  },
+  // No site-wide canonical: each page sets its own, so a page that forgot
+  // would otherwise silently canonicalise to the homepage.
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

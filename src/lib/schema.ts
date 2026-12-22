@@ -4,7 +4,7 @@ import { sections, type Faq, type Section } from "@/lib/site-data";
 import type { BlogPost, BlogSection } from "@/lib/blog-data";
 import type { SiteSettings } from "@/lib/settings";
 import type { Location } from "@/lib/locations";
-import { sectionHeroGalleries, blogPhotoIds, heroPhoto } from "@/lib/photos";
+import { sectionHeroGalleries, blogPhotoIds, heroPhoto, featurePhotos } from "@/lib/photos";
 import { productsForSection } from "@/lib/products";
 
 const ORG_ID = `${siteConfig.url}/#organization`;
@@ -23,6 +23,14 @@ function areaServed() {
  * the markup still resolves correctly for parsers that read one JSON-LD
  * block at a time rather than resolving @id references across pages.
  */
+/** Raster logo for Organization/publisher markup (Google rejects .ico logos). */
+const LOGO = {
+  "@type": "ImageObject",
+  url: `${siteConfig.url}/logo.png`,
+  width: 1516,
+  height: 358,
+};
+
 function organizationRef() {
   return {
     "@type": "Organization",
@@ -54,10 +62,8 @@ export function organizationSchema(settings?: SiteSettings) {
     name: siteConfig.name,
     legalName: siteConfig.legalName,
     url: siteConfig.url,
-    logo: {
-      "@type": "ImageObject",
-      url: `${siteConfig.url}/favicon.ico`,
-    },
+    logo: LOGO,
+    image: `${siteConfig.url}/logo.png`,
     description: siteConfig.description,
     // Real service list, not a fabricated credential — reflects the
     // actual sections this site publishes.
@@ -224,12 +230,14 @@ export function articleSchema(post: BlogPost) {
     headline: post.title,
     description: post.metaDescription,
     datePublished: post.publishedAt,
-    dateModified: post.publishedAt,
+    dateModified: post.updatedAt ?? post.publishedAt,
     articleSection: post.category,
     keywords: [post.category, ...(post.tags ?? [])].join(", "),
     wordCount: articleWordCount(post),
     inLanguage: "en",
-    ...(photoId ? { image: heroPhoto(photoId) } : {}),
+    // Posts without an exact-subject photo use the site's share image, since
+    // Article markup without any image loses rich-result eligibility.
+    image: photoId ? heroPhoto(photoId) : featurePhotos.heroSkyline,
     // Corporate authorship: this is company-published guidance, not an
     // individually bylined article, so Organization is the accurate
     // author — inventing a named "expert" author with fabricated
@@ -237,10 +245,7 @@ export function articleSchema(post: BlogPost) {
     author: organizationRef(),
     publisher: {
       ...organizationRef(),
-      logo: {
-        "@type": "ImageObject",
-        url: `${siteConfig.url}/favicon.ico`,
-      },
+      logo: LOGO,
     },
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -259,5 +264,54 @@ export function breadcrumbSchema(items: { name: string; url: string }[]) {
       name: item.name,
       item: item.url,
     })),
+  };
+}
+
+/** Service node for a topic x city page (e.g. /roll-up-banners/dubai). */
+export function topicCitySchema(page: {
+  url: string;
+  name: string;
+  serviceType: string;
+  description: string;
+  city: string;
+  country: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${page.url}#service`,
+    name: page.name,
+    serviceType: page.serviceType,
+    description: page.description,
+    provider: organizationRef(),
+    areaServed: {
+      "@type": "City",
+      name: page.city,
+      containedInPlace: { "@type": "Country", name: page.country },
+    },
+    url: page.url,
+  };
+}
+
+export type WebPageType = "WebPage" | "AboutPage" | "ContactPage" | "CollectionPage";
+
+/** Page-level node for static pages, tied to the site and organization. */
+export function webPageSchema(page: {
+  type: WebPageType;
+  name: string;
+  description: string;
+  path: string;
+}) {
+  const url = `${siteConfig.url}${page.path}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": page.type,
+    "@id": `${url}#webpage`,
+    url,
+    name: page.name,
+    description: page.description,
+    inLanguage: "en",
+    isPartOf: { "@id": WEBSITE_ID },
+    ...(page.type === "AboutPage" || page.type === "ContactPage" ? { about: organizationRef() } : {}),
   };
 }

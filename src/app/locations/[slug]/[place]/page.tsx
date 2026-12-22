@@ -9,7 +9,7 @@ import { getGccCity } from "@/lib/gcc-cities";
 import { getLocation } from "@/lib/locations";
 import { getPlace, places } from "@/lib/places";
 import { breadcrumbSchema, faqPageSchema } from "@/lib/schema";
-import { siteConfig } from "@/lib/site-config";
+import { siteConfig, pageTitle } from "@/lib/site-config";
 import { citiesForTopic } from "@/lib/topic-city";
 import { getTopic } from "@/lib/topics";
 import { PageSidebar } from "@/components/sidebar/page-sidebar";
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const pl = getPlace(slug, place);
   const location = getLocation(slug);
   if (!pl || !location) return {};
-  const title = `${pl.kind === "venue" ? "Exhibition Stands & Branding at" : "Signage, Printing & Branding in"} ${pl.name}, ${location.city} | Gifts Gulf Advertising`;
+  const title = pageTitle(`${pl.kind === "venue" ? "Exhibition Stands & Branding at" : "Signage, Printing & Branding in"} ${pl.name}, ${location.city}`);
   const description = pl.summary.length > 150 ? pl.summary : `${pl.summary} We deliver and install here.`;
   const url = `${siteConfig.url}/locations/${slug}/${place}`;
   return {
