@@ -27,9 +27,7 @@ export function QuickQuoteForm({
         <p className="eyebrow eyebrow-bright">Request received</p>
         <p className="text-lg font-semibold">Thank you. Your reference is {state.ref}.</p>
         <p className="text-sm leading-relaxed text-white/70">
-          {state.emailedCustomer
-            ? "We've emailed you a copy of your request. Our team will get back to you with questions or a quote."
-            : "Our team will get back to you with questions or a quote."}
+          Our team will get back to you with questions or a quote.
         </p>
       </div>
     );

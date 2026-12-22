@@ -1,7 +1,7 @@
 import { getRedis, isRedisConfigured } from "@/lib/redis";
 import { unstable_cache, updateTag } from "next/cache";
 
-export type SocialLinks = {
+type SocialLinks = {
   facebook: string;
   instagram: string;
   linkedin: string;
@@ -10,7 +10,7 @@ export type SocialLinks = {
   x: string;
 };
 
-export type FeaturedVideo = {
+type FeaturedVideo = {
   url: string;
   title: string;
 };
@@ -23,7 +23,7 @@ export type SiteSettings = {
   featuredVideo: FeaturedVideo;
 };
 
-export const defaultSettings: SiteSettings = {
+const defaultSettings: SiteSettings = {
   contactEmail: "Contact@giftsgulfagency.com",
   contactPhone: "+91 6005 001 499",
   address: "Dubai, UAE & Doha, Qatar",

@@ -1,6 +1,5 @@
 import { ADMIN_NOTIFY_EMAIL, sendEmail } from "@/lib/email/send";
 import {
-  enquiryReceivedCustomer,
   newEnquiryAdmin,
   quoteAcceptedAdmin,
   quoteCustomer,
@@ -23,17 +22,9 @@ async function dispatch(
   };
 }
 
-/** New enquiry: alert the admin, acknowledge the customer. */
-export async function notifyNewEnquiry(lead: Lead): Promise<EmailEvent[]> {
-  return Promise.all([
-    dispatch("enquiry-admin", ADMIN_NOTIFY_EMAIL, newEnquiryAdmin(lead), lead.email),
-    dispatch(
-      "enquiry-customer",
-      lead.email,
-      enquiryReceivedCustomer(lead),
-      ADMIN_NOTIFY_EMAIL,
-    ),
-  ]);
+/** New enquiry: alert the team inbox. Replies go straight to the customer. */
+export function notifyNewEnquiry(lead: Lead, opts: { inAdmin: boolean }) {
+  return dispatch("enquiry-admin", ADMIN_NOTIFY_EMAIL, newEnquiryAdmin(lead, opts), lead.email);
 }
 
 export function notifyQuoteToCustomer(lead: Lead, quote: Quote) {

@@ -1,3 +1,13 @@
+/** Locations offered on the full contact form. */
+export const CONTACT_CITIES = [
+  "Dubai",
+  "Abu Dhabi",
+  "Sharjah",
+  "Other UAE emirate",
+  "Doha",
+  "Other Qatar location",
+];
+
 /** Cities offered on the short sidebar quote form. */
 export const QUICK_QUOTE_CITIES = [
   "Dubai",

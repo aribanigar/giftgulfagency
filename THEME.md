@@ -49,7 +49,7 @@ Radius scale derives from `--radius`:
 
 ### Brand palette (used via Tailwind utilities, not CSS vars)
 
-Documented in `src/lib/marketing/brand-dna.ts`:
+The tokens live in `src/app/globals.css` (the old `src/lib/marketing/brand-dna.ts` is gone; treat the code as the source of truth):
 
 | Name | Hex | Usage |
 |---|---|---|

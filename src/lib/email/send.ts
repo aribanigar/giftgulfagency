@@ -1,6 +1,6 @@
 import nodemailer from "nodemailer";
 
-export type SendResult =
+type SendResult =
   | { ok: true }
   | { ok: false; skipped?: boolean; error: string };
 

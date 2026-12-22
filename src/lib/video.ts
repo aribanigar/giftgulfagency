@@ -1,4 +1,4 @@
-export type ParsedVideo =
+type ParsedVideo =
   | { type: "youtube"; embedUrl: string }
   | { type: "vimeo"; embedUrl: string }
   | { type: "file"; src: string }

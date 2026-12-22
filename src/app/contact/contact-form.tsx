@@ -3,6 +3,7 @@
 import { useActionState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { sections } from "@/lib/site-data";
+import { CONTACT_CITIES } from "@/lib/quick-quote";
 import { submitContactAction, type ContactResult } from "./actions";
 
 const initialState: ContactResult | null = null;
@@ -10,14 +11,6 @@ const initialState: ContactResult | null = null;
 const inputClass =
   "h-12 w-full border border-ink/20 bg-white px-4 text-base text-ink lg:text-[15px] outline-none transition-colors focus:border-brand focus:ring-1 focus:ring-brand";
 
-const cities = [
-  "Dubai",
-  "Abu Dhabi",
-  "Sharjah",
-  "Other UAE emirate",
-  "Doha",
-  "Other Qatar location",
-];
 
 const budgets = [
   "Not sure yet",
@@ -93,9 +86,7 @@ export function ContactForm() {
             {state.ref}
           </span>
           .{" "}
-          {state.emailedCustomer
-            ? "We've sent a confirmation to your email."
-            : "We'll be in touch on the email and phone you gave us."}
+          We&apos;ll be in touch on the email and phone you gave us.
         </p>
       </div>
     );
@@ -133,7 +124,7 @@ export function ContactForm() {
         <Field id="city" label="Where is it needed?" required>
           <select id="city" name="city" required defaultValue="" className={inputClass}>
             <option value="" disabled>Select a location</option>
-            {cities.map((c) => (
+            {CONTACT_CITIES.map((c) => (
               <option key={c} value={c}>{c}</option>
             ))}
           </select>

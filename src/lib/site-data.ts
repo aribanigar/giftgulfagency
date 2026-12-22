@@ -534,11 +534,6 @@ export function getSection(slug: string) {
   return sections.find((s) => s.slug === slug);
 }
 
-export const navLinks = [
-  { href: "/about", label: "About Us" },
-  ...sections.map((s) => ({ href: `/${s.slug}`, label: s.name })),
-];
-
 export const sectors = [
   "Retail",
   "Hospitality",

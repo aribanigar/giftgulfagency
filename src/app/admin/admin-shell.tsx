@@ -37,7 +37,7 @@ export function AdminShell({
   );
 }
 
-export const statusStyles: Record<string, string> = {
+const statusStyles: Record<string, string> = {
   new: "bg-blue-50 text-blue-700",
   contacted: "bg-amber-50 text-amber-700",
   quoted: "bg-purple-50 text-purple-700",

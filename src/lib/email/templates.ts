@@ -7,7 +7,7 @@ const INK = "#18181b";
 const MUTED = "#52525b";
 const LINE = "#e4e4e7";
 
-export function esc(value: string) {
+function esc(value: string) {
   return value
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -91,36 +91,11 @@ function requestRows(lead: Lead): [string, string | undefined][] {
   ];
 }
 
-/** 1. Customer: we received your enquiry. */
-export function enquiryReceivedCustomer(lead: Lead) {
-  return {
-    subject: `We've received your enquiry (${lead.ref})`,
-    html: shell({
-      preheader: `Thanks ${lead.name}, your reference is ${lead.ref}.`,
-      heading: "We've received your enquiry",
-      body:
-        p(`Hi ${esc(lead.name)},`) +
-        p(
-          `Thank you for contacting ${esc(siteConfig.name)}. Your request is with our team and your reference is <strong>${esc(lead.ref)}</strong>.`,
-        ) +
-        rows(requestRows(lead)) +
-        `<p style="margin:0 0 6px;font-size:15px;font-weight:600;color:${INK};">What happens next</p>` +
-        `<ol style="margin:0 0 18px;padding-left:20px;font-size:14px;line-height:1.7;color:${INK};">
-<li>We review the details you sent and check anything that needs clarifying.</li>
-<li>We send your quote to this email address.</li>
-<li>You approve it with one click and we get started.</li></ol>` +
-        p(
-          `If anything above is wrong, or you have artwork or drawings to share, just reply to this email.`,
-        ),
-    }),
-  };
-}
-
-/** 2. Admin: new enquiry. */
-export function newEnquiryAdmin(lead: Lead) {
+/** Admin: new enquiry. The admin button only shows when the lead was saved. */
+export function newEnquiryAdmin(lead: Lead, opts: { inAdmin: boolean }) {
   const link = `${siteConfig.url}/admin/leads/${lead.id}`;
   return {
-    subject: `New enquiry ${lead.ref}: ${serviceLabel(lead.service)} from ${lead.name}`,
+    subject: `New enquiry ${lead.ref}: ${lead.item || serviceLabel(lead.service)} from ${lead.name}`,
     html: shell({
       preheader: `${lead.name}, ${lead.phone}, ${serviceLabel(lead.service)}`,
       heading: "New enquiry received",
@@ -134,7 +109,7 @@ export function newEnquiryAdmin(lead: Lead) {
           ["Sent from page", lead.source ? `${siteConfig.url}${lead.source}` : undefined],
         ]) +
         rows(requestRows(lead)) +
-        button(link, "Open in admin and send quote") +
+        (opts.inAdmin ? button(link, "Open in admin and send quote") : "") +
         p(
           `Reply to this email to reach the customer directly, or call ${esc(lead.phone)}.`,
         ),
@@ -142,7 +117,7 @@ export function newEnquiryAdmin(lead: Lead) {
   };
 }
 
-/** 3. Customer: here is your quote. */
+/** Customer: here is your quote. */
 export function quoteCustomer(lead: Lead, quote: Quote) {
   const acceptUrl = `${siteConfig.url}/quote/${lead.id}?t=${quote.token}`;
   const vat = vatText[quote.vat];
@@ -175,7 +150,7 @@ ${vat ? `<div style="font-size:13px;color:${MUTED};">${vat}</div>` : ""}
   };
 }
 
-/** 4. Admin: customer accepted the quote. */
+/** Admin: customer accepted the quote. */
 export function quoteAcceptedAdmin(lead: Lead, quote: Quote) {
   const link = `${siteConfig.url}/admin/leads/${lead.id}`;
   return {
