@@ -7,10 +7,10 @@ export const displayTopics: Topic[] = [
     name: "Roll-Up Banners",
     category: "Displays & Stands",
     section: "events-exhibitions",
-    primaryKeyword: "roll up banner size",
-    seoTitle: "Roll-Up Banner Printing: Sizes, Stands & Printing",
+    primaryKeyword: "roll up banner",
+    seoTitle: "Roll-Up Banner Printing & Stands",
     metaDescription:
-      "Roll-up banner sizes (85x200, 100x200, 120x200, 150x200 cm), stand types and printing for events, lobbies and exhibitions across the UAE, Qatar and GCC.",
+      "Roll-up banner printing and stands for events, lobbies and exhibitions: stand types, print materials, standard sizes and delivery across the UAE, Qatar and GCC.",
     intro:
       "A roll-up (pull-up) banner is a printed graphic that rolls into an aluminium base and stands up in under a minute. It is the most used portable display in the Gulf, at conferences, reception desks, retail entrances and exhibition stands.",
     cityPages: true,

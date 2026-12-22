@@ -32,6 +32,22 @@ export const topics: Topic[] = [
     if (taken.has(t.slug) || seen.has(t.slug)) throw new Error(`Topic slug collision: ${t.slug}`);
     seen.add(t.slug);
   }
+  // One page per search query. Two pages targeting the same query split its
+  // clicks and links, and Google ranks neither well, so the build fails on a
+  // second claim. Word order, plurals, filler words and the city are ignored:
+  // "printing brochures" and "brochure printing dubai" are the same query.
+  const FILLER = new Set(["dubai", "uae", "qatar", "doha", "gcc", "near", "me", "in", "for", "the", "a", "t", "custom", "customized", "customised"]);
+  const norm = (k: string) =>
+    [...new Set(k.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w && !FILLER.has(w)).map((w) => w.replace(/(es|s)$/, "")))]
+      .sort()
+      .join(" ");
+  const owner = new Map<string, string>();
+  for (const page of [...products, ...topics]) {
+    const key = norm(page.primaryKeyword);
+    const prev = owner.get(key);
+    if (prev) throw new Error(`Keyword "${page.primaryKeyword}" is claimed by both /${prev} and /${page.slug}`);
+    owner.set(key, page.slug);
+  }
   for (const t of topics) {
     for (const r of t.related) {
       if (!seen.has(r)) throw new Error(`Topic ${t.slug} links to unknown related topic: ${r}`);

@@ -10,6 +10,7 @@ import { heroPhoto } from "@/lib/photos";
 import { BlogCover, blogPhotoId } from "@/components/blog-cover";
 import { BlockView } from "@/components/guide-content";
 import { getTopic, type Topic } from "@/lib/topics";
+import { getProduct, type Product } from "@/lib/products";
 import { PageSidebar } from "@/components/sidebar/page-sidebar";
 import { cityLinksForTopic, guideLinks, serviceLinks, topicLinks } from "@/lib/related-links";
 import { siteConfig } from "@/lib/site-config";
@@ -71,6 +72,14 @@ export default async function BlogPostPage({
     : undefined;
   const photo = blogPhotoId(post);
   const topics = (post.relatedTopics ?? []).map(getTopic).filter((t): t is Topic => Boolean(t));
+  // Service pages first: they own the buying query this guide supports.
+  const directory = [
+    ...(post.relatedProducts ?? [])
+      .map(getProduct)
+      .filter((p): p is Product => Boolean(p))
+      .map((p) => ({ href: `/${p.slug}`, name: p.name, meta: "Service" })),
+    ...topics.map((t) => ({ href: `/${t.slug}`, name: t.name, meta: `${t.category} guide` })),
+  ];
   // Closest reads first: shared directory topics or tags, then same category.
   const score = (p: typeof post) =>
     (p.relatedTopics ?? []).filter((t) => post.relatedTopics?.includes(t)).length * 3 +
@@ -133,16 +142,16 @@ export default async function BlogPostPage({
                 </Reveal>
               ))}
 
-              {topics.length > 0 ? (
+              {directory.length > 0 ? (
                 <div className="mt-16">
                   <p className="eyebrow mb-4">In the directory</p>
                   <ul className="hairline border-t">
-                    {topics.map((t) => (
-                      <li key={t.slug} className="hairline border-b">
-                        <Link href={`/${t.slug}`} className="group flex items-center justify-between gap-6 py-5">
+                    {directory.map((t) => (
+                      <li key={t.href} className="hairline border-b">
+                        <Link href={t.href} className="group flex items-center justify-between gap-6 py-5">
                           <span>
                             <span className="block text-lg font-semibold tracking-tight transition-colors group-hover:text-brand">{t.name}</span>
-                            <span className="mt-1 block text-sm text-ink/55">{t.category} guide</span>
+                            <span className="mt-1 block text-sm text-ink/55">{t.meta}</span>
                           </span>
                           <span aria-hidden className="text-ink/40 transition-colors group-hover:text-brand">&rarr;</span>
                         </Link>

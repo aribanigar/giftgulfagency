@@ -1,6 +1,8 @@
 import type { Faq } from "@/lib/site-data";
 import type { Block } from "@/lib/content-types";
 import { guidePosts } from "@/lib/blog";
+import { products } from "@/lib/products";
+import { topics } from "@/lib/topics";
 
 export type ContentBlock = Block;
 
@@ -27,6 +29,12 @@ export type BlogPost = {
   tags?: string[];
   /** Directory topic slugs this post supports. */
   relatedTopics?: string[];
+  /**
+   * Catalogue product slugs this post supports. A guide answers the "how /
+   * which / what size" question and passes authority to the product page that
+   * owns the buying query, instead of competing with it for that query.
+   */
+  relatedProducts?: string[];
   intro: string;
   sections: BlogSection[];
   faqs: Faq[];
@@ -51,7 +59,7 @@ const corePosts: BlogPost[] = [
       "Reception signs, wayfinding, directory boards, dimensional letters and window film, and which material fits which room.",
     photoId: "indoor-signage-guide",
     readTime: "7 min read",
-    publishedAt: "2026-01-12",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "signages",
     intro:
       "Indoor signage does more than put a logo on a wall. It tells a visitor where they are, where to go next, and what kind of business they've walked into, all before anyone says a word. The category covers several distinct products, each suited to a different room and budget, and picking the wrong one usually shows up as a sign that looks fine on day one and dated within a year.",
@@ -136,7 +144,7 @@ const corePosts: BlogPost[] = [
       "Channel letters, monument signs, ACP panels and which materials actually hold up to Gulf summers without fading or warping.",
     photoId: "outdoor-signage-guide",
     readTime: "8 min read",
-    publishedAt: "2026-01-19",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "signages",
     intro:
       "Outdoor signage in Dubai, Abu Dhabi, Sharjah or Doha has to survive a climate most sign materials weren't designed for: summer surface temperatures well above 50°C, intense year-round UV, and occasional sandstorms and humidity spikes. A sign that looks identical to one built for a milder climate can fail in under two years here if the material and construction weren't chosen for it.",
@@ -217,7 +225,7 @@ const corePosts: BlogPost[] = [
       "Die-cut, one-way vision, floor graphics and vehicle wrap vinyl, and the material choices that decide how long each one lasts.",
     photoId: "vinyl-stickers-guide",
     readTime: "7 min read",
-    publishedAt: "2026-01-26",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "printing",
     intro:
       "\"Vinyl sticker\" covers a wider range of products than the name suggests, from a small die-cut logo decal to a floor-to-ceiling window graphic. Each type is built differently, and the right one depends less on the design and more on the surface it's going onto and how long it needs to survive there.",
@@ -305,7 +313,7 @@ const corePosts: BlogPost[] = [
 
   {
     slug: "banner-printing-guide",
-    title: "Banner printing: materials, finishes and when to use which",
+    title: "PVC, mesh, backlit or fabric: choosing the right banner material",
     metaDescription:
       "PVC flex, mesh, backlit and fabric banners compared, plus finishing options, and how to choose the right banner for an event or storefront.",
     category: "Printing",
@@ -313,7 +321,8 @@ const corePosts: BlogPost[] = [
       "PVC flex, mesh banners for wind load, backlit media and fabric, and the finishing details that decide how a banner actually holds up.",
     photoId: "banner-printing-guide",
     readTime: "6 min read",
-    publishedAt: "2026-02-02",
+    publishedAt: "2026-09-12",
+    relatedProducts: ["banners-rollups"],
     relatedSectionSlug: "printing",
     intro:
       "A banner is one of the simplest print products to order and one of the easiest to get wrong, because the material and finishing that work perfectly for an indoor exhibition stand will fail within a day outdoors in wind. The right choice depends on where the banner hangs, for how long, and what's holding it up.",
@@ -399,7 +408,7 @@ const corePosts: BlogPost[] = [
       "Clear vs frosted acrylic, thickness, and why a display-quality box can outsell printed packaging for the right product.",
     photoId: "acrylic-box-packaging",
     readTime: "6 min read",
-    publishedAt: "2026-02-09",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "packaging",
     intro:
       "Most packaging is designed to be printed on. Acrylic packaging is designed to be seen through, and that single difference changes what it's used for. A clear or frosted acrylic box puts the product itself on display before the box is even opened, which makes it a different tool from a printed carton, not just a premium version of one.",
@@ -473,7 +482,7 @@ const corePosts: BlogPost[] = [
       "Genuine leather vs PU leatherette, embossing vs foil stamping, and the construction details that decide how premium a box feels.",
     photoId: "leather-gift-boxes",
     readTime: "6 min read",
-    publishedAt: "2026-02-16",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "gift-items",
     intro:
       "A leather gift box is one of the few packaging choices where the box is sometimes worth as much to the recipient as what's inside it, which is exactly why corporate gifting in the UAE and Qatar leans on it so heavily for client appreciation, executive gifts and Ramadan and National Day gifting. The material and construction decide whether that impression lands or falls flat.",
@@ -547,7 +556,7 @@ const corePosts: BlogPost[] = [
 
   {
     slug: "corporate-gift-items-guide",
-    title: "Corporate gift items in the UAE and Qatar: a practical guide",
+    title: "Branding corporate gifts: print methods, personalisation and the Gulf gifting calendar",
     metaDescription:
       "A guide to corporate gift categories, UV printing and personalisation, and planning gifting around Ramadan, Eid and National Day.",
     category: "Gift Items",
@@ -555,7 +564,8 @@ const corePosts: BlogPost[] = [
       "Categories, personalisation methods, and how seasonal gifting around Ramadan, Eid and National Day actually gets planned.",
     photoId: "corporate-gift-items-guide",
     readTime: "7 min read",
-    publishedAt: "2026-02-23",
+    publishedAt: "2026-09-12",
+    relatedProducts: ["corporate-gifts-dubai"],
     relatedSectionSlug: "gift-items",
     intro:
       "Corporate gifting does real work for a brand: it's often the only physical object a client or employee keeps from an interaction, long after an email or meeting is forgotten. Doing it well in the UAE and Qatar means understanding both the practical side, materials, personalisation and lead times, and the regional calendar it runs on.",
@@ -630,7 +640,7 @@ const corePosts: BlogPost[] = [
 
   {
     slug: "social-media-management-guide",
-    title: "Social media management for UAE and Qatar businesses",
+    title: "Planning social media in the UAE and Qatar: platforms, content pillars and metrics",
     metaDescription:
       "How to choose social platforms, build a regional content calendar, and measure results for social media in the UAE and Qatar.",
     category: "Social Media",
@@ -638,7 +648,7 @@ const corePosts: BlogPost[] = [
       "Platform choice, content pillars, and how a regional content calendar around Ramadan and National Day actually gets built.",
     photoId: "social-media-management-guide",
     readTime: "7 min read",
-    publishedAt: "2026-03-02",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "social-media",
     intro:
       "Social media management in the UAE and Qatar runs on a different platform mix and calendar than most Western markets assume, and getting either wrong wastes budget on the wrong audience or the wrong moment. The fundamentals, platform choice, content planning and measurement, still apply, but the regional specifics change how each one is applied.",
@@ -722,7 +732,7 @@ const corePosts: BlogPost[] = [
       "Marketing sites, e-commerce, booking systems and custom software, and why SEO has to be planned in from the start, not bolted on after launch.",
     photoId: "website-software-development",
     readTime: "8 min read",
-    publishedAt: "2026-03-09",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "social-media",
     intro:
       "Most businesses don't need a bespoke platform, they need the right type of website or system for what they actually do, built well enough that it doesn't need replacing in a year. The categories below cover almost every business need, and picking the right one starts with being honest about what the site or system actually has to do.",
@@ -814,7 +824,7 @@ const corePosts: BlogPost[] = [
       "Local SEO, technical fixes, content and AEO, and why Google Business Profile matters more than most businesses realise.",
     photoId: "seo-services-guide",
     readTime: "8 min read",
-    publishedAt: "2026-03-16",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "social-media",
     intro:
       "SEO gets talked about as one service when it's really four or five distinct disciplines working together: local search, technical health, on-page content, off-page authority, and increasingly, how a business shows up in AI-generated answers rather than just a list of blue links. Understanding what each one actually does is the difference between an SEO budget that moves rankings and one that gets spent without a clear result.",
@@ -890,7 +900,7 @@ const corePosts: BlogPost[] = [
 
   {
     slug: "exhibition-stand-guide",
-    title: "Exhibition stand design: a practical guide for the Gulf's trade show calendar",
+    title: "Space-only, shell scheme or custom build: planning an exhibition stand in the Gulf",
     metaDescription:
       "Booth types, layout and logistics for exhibition stands in the UAE and Qatar, covering DWTC, ADNEC, Sharjah Expo and Doha's venues.",
     category: "Events",
@@ -898,7 +908,8 @@ const corePosts: BlogPost[] = [
       "Booth types, layout principles that actually drive foot traffic, and what changes when the show is at DWTC, ADNEC or in Doha.",
     photoId: "exhibition-stand-guide",
     readTime: "9 min read",
-    publishedAt: "2026-03-23",
+    publishedAt: "2026-09-12",
+    relatedTopics: ["exhibition-booth-design"],
     relatedSectionSlug: "events-exhibitions",
     intro:
       "An exhibition stand has one job in a very short window: stop someone walking past and get them to engage before they reach the next aisle. The UAE and Qatar run one of the busiest regional trade show calendars in the world, and the businesses that get consistent value from exhibiting tend to treat the stand as a designed system, not a backdrop with a table in front of it.",
@@ -988,7 +999,7 @@ const corePosts: BlogPost[] = [
       "How the curing process actually works, what materials it suits, and when a different method is the better fit.",
     photoId: "uv-printing-explained",
     readTime: "5 min read",
-    publishedAt: "2026-03-30",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "printing",
     intro:
       "UV printing gets recommended constantly without much explanation of what actually happens during the process. It's a specific curing method, not a print style, and understanding the mechanics clarifies why it suits some jobs and not others.",
@@ -1054,7 +1065,7 @@ const corePosts: BlogPost[] = [
       "How each method works, what it costs at different order sizes, and which one fits your fabric and design.",
     photoId: "dtf-vs-screen-vs-sublimation",
     readTime: "6 min read",
-    publishedAt: "2026-04-06",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "printing",
     intro:
       "All three methods put a design onto fabric, and each one wins on a different combination of order size, design complexity and fabric type.",
@@ -1120,7 +1131,7 @@ const corePosts: BlogPost[] = [
       "What counts as large-format, the materials used, and why file resolution works differently at this scale.",
     photoId: "large-format-printing-guide",
     readTime: "5 min read",
-    publishedAt: "2026-04-13",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "printing",
     intro:
       "Large-format printing is a catch-all term for anything too big for a standard office or commercial printer, and it covers a wider range of materials and use cases than most people expect.",
@@ -1192,7 +1203,7 @@ const corePosts: BlogPost[] = [
       "Feather and teardrop flags, base options, and the seasonal spike around UAE and Qatar National Day.",
     photoId: "flag-printing-guide",
     readTime: "5 min read",
-    publishedAt: "2026-04-20",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "printing",
     intro:
       "Flags do a specific job other signage can't: they move, catch the eye from a distance, and work well in open outdoor spaces like forecourts, event entrances and roadside pitches.",
@@ -1250,7 +1261,7 @@ const corePosts: BlogPost[] = [
 
   {
     slug: "channel-letters-guide",
-    title: "Channel letters: types, materials and what drives the cost",
+    title: "Front-lit, halo-lit or non-lit: channel letter types and cost drivers",
     metaDescription:
       "Front-lit, halo-lit and non-illuminated channel letters explained, and the factors that actually drive their pricing.",
     category: "Signage",
@@ -1258,7 +1269,8 @@ const corePosts: BlogPost[] = [
       "Front-lit vs halo-lit construction, and the factors, beyond letter count, that actually drive the price.",
     photoId: "channel-letters-guide",
     readTime: "6 min read",
-    publishedAt: "2026-04-27",
+    publishedAt: "2026-09-12",
+    relatedProducts: ["channel-letters-dubai"],
     relatedSectionSlug: "signages",
     intro:
       "Channel letters are the individually fabricated 3D letters seen on most storefronts and mall facades, and the category covers more variation, and more cost factors, than the finished sign lets on.",
@@ -1325,7 +1337,7 @@ const corePosts: BlogPost[] = [
       "Glass neon vs LED neon flex vs standard LED modules, and which one actually fits your storefront.",
     photoId: "led-vs-neon-signage",
     readTime: "5 min read",
-    publishedAt: "2026-05-04",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "signages",
     intro:
       "\"Neon sign\" has become a catch-all term, but true glass neon and today's flexible LED neon are genuinely different products with different costs, lifespans and use cases.",
@@ -1389,7 +1401,7 @@ const corePosts: BlogPost[] = [
       "Municipality, landlord and free zone approvals explained, and why submitting artwork before fabrication saves money.",
     photoId: "shop-signage-approvals-uae",
     readTime: "6 min read",
-    publishedAt: "2026-05-11",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "signages",
     intro:
       "A finished signage design is only half the project. In the UAE, most storefront and building signage needs approval from more than one party before it can go up, and skipping that step is the most common reason installations get delayed.",
@@ -1445,7 +1457,7 @@ const corePosts: BlogPost[] = [
 
   {
     slug: "vehicle-branding-fleet-graphics",
-    title: "Vehicle branding and fleet graphics: a practical guide",
+    title: "Partial wrap, full wrap or cut vinyl: choosing fleet graphics",
     metaDescription:
       "Partial wraps, full wraps and cut vinyl decals compared, plus how to keep a growing delivery fleet visually consistent.",
     category: "Signage",
@@ -1453,7 +1465,8 @@ const corePosts: BlogPost[] = [
       "Partial wraps vs full wraps vs cut decals, and how to keep a growing fleet visually consistent.",
     photoId: "vehicle-branding-fleet-graphics",
     readTime: "6 min read",
-    publishedAt: "2026-05-18",
+    publishedAt: "2026-09-12",
+    relatedProducts: ["vehicle-branding"],
     relatedSectionSlug: "signages",
     intro:
       "A branded vehicle works as a moving billboard for as long as it's on the road, and the format, from a small door decal to a full wrap, changes both the cost and the impression it makes.",
@@ -1517,7 +1530,7 @@ const corePosts: BlogPost[] = [
       "Venue signage, stage backdrops, printed collateral and takeaways that keep the product in mind afterward.",
     photoId: "product-launch-event-planning",
     readTime: "6 min read",
-    publishedAt: "2026-05-25",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "events-exhibitions",
     intro:
       "A product launch lives or dies on the details that surround the product itself: the signage, the stage, the takeaways, since the room and the materials are what most attendees actually remember afterward.",
@@ -1581,7 +1594,7 @@ const corePosts: BlogPost[] = [
       "Pre-show prep, on-the-day lead capture, and post-show follow-up, plus the mistakes that quietly waste a stand.",
     photoId: "trade-show-checklist",
     readTime: "6 min read",
-    publishedAt: "2026-06-01",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "events-exhibitions",
     intro:
       "Exhibiting well is less about the stand design alone and more about a checklist of details that get missed when a business is focused only on the build.",
@@ -1645,7 +1658,7 @@ const corePosts: BlogPost[] = [
 
   {
     slug: "event-backdrop-step-and-repeat-guide",
-    title: "Event backdrops and step-and-repeat banners: a design and production guide",
+    title: "Step-and-repeat banner or full-design backdrop: which to choose",
     metaDescription:
       "Step-and-repeat banners vs full-design backdrops, plus material and design choices for photo backdrops that hold up.",
     category: "Events",
@@ -1653,7 +1666,8 @@ const corePosts: BlogPost[] = [
       "Step-and-repeat vs full-design backdrops, and the design details that hold up once the photos start.",
     photoId: "event-backdrop-step-and-repeat-guide",
     readTime: "5 min read",
-    publishedAt: "2026-06-08",
+    publishedAt: "2026-09-12",
+    relatedTopics: ["backdrop-stands"],
     relatedSectionSlug: "events-exhibitions",
     intro:
       "A backdrop does double duty at most events: it brands the stage or photo area live, and it becomes the background of every photo taken there afterward, on social media and in press coverage.",
@@ -1717,7 +1731,7 @@ const corePosts: BlogPost[] = [
       "Food-safe formats and materials, and the delivery-specific details that matter more than in dine-in service.",
     photoId: "food-packaging-guide-uae-qatar",
     readTime: "6 min read",
-    publishedAt: "2026-06-15",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "packaging",
     intro:
       "Food packaging carries more requirements than retail packaging: it has to be food-safe, hold up through delivery transit, and often needs to keep hot food hot and cold food cold, on top of looking branded.",
@@ -1785,7 +1799,7 @@ const corePosts: BlogPost[] = [
       "Structural packaging, interior presentation and when premium packaging is actually worth the added cost.",
     photoId: "retail-packaging-unboxing-guide",
     readTime: "5 min read",
-    publishedAt: "2026-06-22",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "packaging",
     intro:
       "Unboxing has become part of the product experience itself, not just protection for shipping, and the packaging choices that create a strong unboxing moment are usually specific and deliberate rather than accidental.",
@@ -1849,7 +1863,7 @@ const corePosts: BlogPost[] = [
       "Kraft, recycled board and compostable containers compared, and the simplest way to cut material use.",
     photoId: "eco-friendly-packaging-guide",
     readTime: "5 min read",
-    publishedAt: "2026-06-29",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "packaging",
     intro:
       "Sustainable packaging has moved from a niche request to a standard question in most packaging briefs, and the practical options available today don't require compromising on branding or durability.",
@@ -1913,7 +1927,7 @@ const corePosts: BlogPost[] = [
       "Shipping durability, branded exteriors, and why box sizing affects courier cost more than the material does.",
     photoId: "ecommerce-packaging-guide",
     readTime: "5 min read",
-    publishedAt: "2026-07-06",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "packaging",
     intro:
       "E-commerce packaging has to do a job in-store packaging doesn't: survive a courier network, arrive intact after handling by people who never see the product inside, and still deliver a branded unboxing moment on arrival.",
@@ -1977,7 +1991,7 @@ const corePosts: BlogPost[] = [
       "Timing, popular categories, and why client gifts and employee gifts are usually worth planning separately.",
     photoId: "eid-corporate-gifting-guide",
     readTime: "6 min read",
-    publishedAt: "2026-07-13",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "gift-items",
     intro:
       "Eid gifting is one of the most significant annual corporate gifting moments in the UAE and Qatar, and the businesses that plan it well start well before the rush that hits in the final weeks of Ramadan.",
@@ -2044,7 +2058,7 @@ const corePosts: BlogPost[] = [
       "Popular categories, national colour palettes, and a timeline for the compressed December gifting calendar.",
     photoId: "national-day-gift-guide",
     readTime: "6 min read",
-    publishedAt: "2026-07-20",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "gift-items",
     intro:
       "National Day gifting has its own visual language, national colours, flag motifs and patriotic themes, and its own tight calendar, since both UAE National Day (2 December) and Qatar National Day (18 December) fall within the same few weeks each year.",
@@ -2108,7 +2122,7 @@ const corePosts: BlogPost[] = [
       "What to include, why presentation matters, and how to scale a kit across budgets and seniority levels.",
     photoId: "employee-onboarding-kit-guide",
     readTime: "5 min read",
-    publishedAt: "2026-07-27",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "gift-items",
     intro:
       "An onboarding kit is often a new hire's first physical object from a company, and a well-put-together one does more for early impressions than most companies give it credit for.",
@@ -2172,7 +2186,7 @@ const corePosts: BlogPost[] = [
       "What makes merchandise get kept, how to allocate a budget across tiers, and where a logo should actually go.",
     photoId: "promotional-merchandise-guide",
     readTime: "5 min read",
-    publishedAt: "2026-08-03",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "gift-items",
     intro:
       "Not every branded item earns its place in a giveaway. The ones that get kept and used long after an event, rather than binned at the door, tend to share a few practical qualities.",
@@ -2236,7 +2250,7 @@ const corePosts: BlogPost[] = [
       "Reels, Stories, location tags and Instagram Shopping, and how to actually use each one for growth.",
     photoId: "instagram-marketing-guide-uae-qatar",
     readTime: "6 min read",
-    publishedAt: "2026-08-10",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "social-media",
     intro:
       "Instagram remains the primary platform for retail, F&B and lifestyle brands across the UAE and Qatar, and the businesses that get real results from it treat it as a specific, structured effort rather than posting whenever there's time.",
@@ -2300,7 +2314,7 @@ const corePosts: BlogPost[] = [
       "Accurate information, photos, posts and reviews, and the mistakes that quietly suppress local ranking.",
     photoId: "google-business-profile-optimization",
     readTime: "6 min read",
-    publishedAt: "2026-08-17",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "social-media",
     intro:
       "For any UAE or Qatar business with a physical location, Google Business Profile is frequently the single highest-impact, lowest-cost thing that can be improved for local search visibility, and most profiles are only partially set up.",
@@ -2364,7 +2378,7 @@ const corePosts: BlogPost[] = [
       "Content pillars, the regional calendar, and why batching production is what actually keeps a calendar alive.",
     photoId: "social-media-content-calendar-guide",
     readTime: "5 min read",
-    publishedAt: "2026-08-24",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "social-media",
     intro:
       "Most social media content calendars fail for one of two reasons: they're too rigid to survive a busy week, or too loose to actually guide anything, and the useful middle ground is more structure than most businesses start with.",
@@ -2428,7 +2442,7 @@ const corePosts: BlogPost[] = [
       "Location pages, one Google Business Profile per site, and why NAP consistency matters more than it sounds.",
     photoId: "local-seo-multi-location-guide",
     readTime: "6 min read",
-    publishedAt: "2026-08-31",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "social-media",
     intro:
       "A business with locations in more than one city, Dubai and Abu Dhabi, or across the UAE and Qatar, faces a specific local SEO challenge: each location needs to rank in its own city's search results without the locations competing against each other.",
@@ -2492,7 +2506,7 @@ const corePosts: BlogPost[] = [
       "Exterior signage approvals, interior wayfinding, packaging readiness, and what usually gets forgotten.",
     photoId: "retail-store-opening-checklist",
     readTime: "6 min read",
-    publishedAt: "2026-09-07",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "signages",
     intro:
       "Opening a new retail location involves a long checklist, and the branding and physical presentation items are the ones most likely to be underestimated on both timeline and budget if they're not planned early alongside the fit-out.",
@@ -2556,7 +2570,7 @@ const corePosts: BlogPost[] = [
       "Storefront signage, menus, takeaway packaging and social content, and why they need to feel like one brand.",
     photoId: "restaurant-branding-guide",
     readTime: "6 min read",
-    publishedAt: "2026-09-14",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "packaging",
     intro:
       "A restaurant or cafe's brand shows up in more physical formats than most retail businesses: the storefront sign, the menu, the takeaway packaging, and the social content, all of which need to feel like the same brand rather than separate decisions made at different times.",
@@ -2620,7 +2634,7 @@ const corePosts: BlogPost[] = [
       "How offset actually works, why high-volume runs still favour it, and when digital wins instead.",
     photoId: "offset-printing-guide",
     readTime: "5 min read",
-    publishedAt: "2026-09-21",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "printing",
     intro:
       "Offset printing is the reason a 5,000-copy magazine run costs a fraction, per copy, of the same job run digitally. It's an older technology than digital printing, and for the specific job it's built for, it hasn't been replaced.",
@@ -2687,7 +2701,7 @@ const corePosts: BlogPost[] = [
       "How canvas differs from a standard photo print, and the stretched, framed or rolled finishing options.",
     photoId: "canvas-printing-guide",
     readTime: "5 min read",
-    publishedAt: "2026-09-28",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "printing",
     intro:
       "Canvas printing takes the same large-format equipment used for banners and vinyl graphics and applies it to a textured, matte canvas material, giving photos, artwork and branded pieces a gallery-print look rather than a glossy photo-lab finish.",
@@ -2753,7 +2767,7 @@ const corePosts: BlogPost[] = [
       "Laser-cut vs CNC-routed acrylic, the finish options available, and how standoff mounting actually works.",
     photoId: "acrylic-lettering-displays-guide",
     readTime: "5 min read",
-    publishedAt: "2026-10-05",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "signages",
     intro:
       "Acrylic lettering sits between a printed sign and a full channel-letter build: cut precisely from solid acrylic sheet, it gives a clean, dimensional look for interior displays, reception walls and directory boards without the cost of illumination.",
@@ -2815,7 +2829,7 @@ const corePosts: BlogPost[] = [
 
   {
     slug: "acrylic-awards-trophies-guide",
-    title: "Custom acrylic awards and trophies for corporate recognition",
+    title: "Acrylic awards: engraving vs UV printing, and when acrylic beats metal or glass",
     metaDescription:
       "How custom acrylic awards and trophies are made, engraving vs UV printing, and when acrylic beats metal or glass for corporate recognition.",
     category: "Gift Items",
@@ -2823,7 +2837,8 @@ const corePosts: BlogPost[] = [
       "Engraving vs UV printing on acrylic, and when it's a better choice than metal or glass for recognition awards.",
     photoId: "acrylic-awards-trophies-guide",
     readTime: "5 min read",
-    publishedAt: "2026-10-12",
+    publishedAt: "2026-09-12",
+    relatedProducts: ["awards-trophies"],
     relatedSectionSlug: "gift-items",
     intro:
       "Acrylic has become a standard material for corporate awards and recognition trophies alongside metal and glass, largely because it can be cut into custom shapes and branded in full colour at a lower cost and faster turnaround than either alternative.",
@@ -2888,7 +2903,7 @@ const corePosts: BlogPost[] = [
 
   {
     slug: "exhibition-kiosk-design-guide",
-    title: "Custom kiosk design and build for malls and pop-up activations",
+    title: "Mall kiosk vs exhibition stand: design rules and landlord approval",
     metaDescription:
       "How mall kiosks differ from exhibition stands, key design considerations, and what mall landlords typically require for approval.",
     category: "Events",
@@ -2896,7 +2911,8 @@ const corePosts: BlogPost[] = [
       "How a kiosk differs from a full exhibition stand, and what mall landlords typically require for approval.",
     photoId: "exhibition-kiosk-design-guide",
     readTime: "6 min read",
-    publishedAt: "2026-10-19",
+    publishedAt: "2026-09-12",
+    relatedTopics: ["mall-kiosks"],
     relatedSectionSlug: "events-exhibitions",
     intro:
       "A mall kiosk is a different design problem from an exhibition stand: it has to work as a small, standalone retail point that draws attention from every direction in a busy corridor, often for weeks or months rather than the few days of a trade show.",
@@ -2963,7 +2979,7 @@ const corePosts: BlogPost[] = [
       "How Meta and TikTok Ads targeting and budgeting actually work, and the mistakes that waste ad spend fastest.",
     photoId: "paid-social-advertising-guide",
     readTime: "7 min read",
-    publishedAt: "2026-10-26",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "social-media",
     intro:
       "Paid social advertising is the lever that turns a good piece of content into a guaranteed number of people seeing it, rather than hoping the algorithm shows it to enough of the right audience organically. Meta Ads (Instagram and Facebook) and TikTok Ads remain the two most relevant platforms for the UAE and Qatar market, and each is built differently.",
@@ -3030,7 +3046,7 @@ const corePosts: BlogPost[] = [
       "Why visual consistency and genuine bilingual copywriting, not direct translation, actually move engagement.",
     photoId: "social-media-content-design-copywriting-guide",
     readTime: "6 min read",
-    publishedAt: "2026-11-02",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "social-media",
     intro:
       "The design and the words on a social post do more work than the platform's algorithm in deciding whether someone stops scrolling, and in a bilingual market like the UAE and Qatar, getting both right means more than picking a nice font and running captions through a translator.",
@@ -3094,7 +3110,7 @@ const corePosts: BlogPost[] = [
       "Micro vs macro influencers, how to actually brief a collaboration, and the usage rights that get missed.",
     photoId: "influencer-ugc-marketing-guide",
     readTime: "6 min read",
-    publishedAt: "2026-11-09",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "social-media",
     intro:
       "Influencer marketing and user-generated content (UGC) work differently from a brand's own content: the value comes specifically from looking like it wasn't made by the brand, which means the coordination behind it, briefing, selection and usage rights, matters more than it does for content a brand creates itself.",
@@ -3158,7 +3174,7 @@ const corePosts: BlogPost[] = [
       "Why engagement rate beats follower count, and what a genuinely useful monthly report should include.",
     photoId: "social-media-analytics-reporting-guide",
     readTime: "6 min read",
-    publishedAt: "2026-11-16",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "social-media",
     intro:
       "Social media platforms surface dozens of metrics, and most of them don't connect to whether the account is actually helping the business. Knowing which few numbers matter, and reporting them consistently, is what separates useful analytics from a screenshot of a dashboard nobody acts on.",
@@ -3226,7 +3242,7 @@ const corePosts: BlogPost[] = [
       "How a stand goes from concept sketch to an approved 3D render before a single panel gets cut.",
     photoId: "3d-design-exhibition-stands-guide",
     readTime: "6 min read",
-    publishedAt: "2026-11-23",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "events-exhibitions",
     intro:
       "An exhibition stand is expensive to get wrong once it's built, which is why the design work happens almost entirely in 3D before any material is cut. A 3D design pass is what turns a brief into something a client can actually approve, and a fabricator can actually build from.",
@@ -3288,7 +3304,7 @@ const corePosts: BlogPost[] = [
 
   {
     slug: "roll-up-banner-stands-guide",
-    title: "Roll-up banner stands: sizes, materials and when to use them",
+    title: "How roll-up stands work: base types and when a roll-up is the right display",
     metaDescription:
       "How roll-up (pull-up) banner stands work, the standard sizes and base types available, and when they're the right choice over a larger exhibition display.",
     category: "Events",
@@ -3296,7 +3312,8 @@ const corePosts: BlogPost[] = [
       "Standard sizes, base types, and when a roll-up stand beats a larger, more expensive display.",
     photoId: "roll-up-banner-stands-guide",
     readTime: "5 min read",
-    publishedAt: "2026-11-30",
+    publishedAt: "2026-09-12",
+    relatedTopics: ["roll-up-banners"],
     relatedSectionSlug: "events-exhibitions",
     intro:
       "A roll-up banner stand is the most portable, fastest-to-deploy display format available, a printed banner that retracts into its own base for transport and storage, ready to stand back up in under a minute. It's a workhorse for reception areas, retail counters and exhibition aisles precisely because it asks nothing of the venue and nothing of the person setting it up.",
@@ -3363,7 +3380,7 @@ const corePosts: BlogPost[] = [
       "Magnetic panel frames vs tension fabric systems, and which suits a busy exhibition schedule better.",
     photoId: "popup-display-stands-guide",
     readTime: "6 min read",
-    publishedAt: "2026-12-07",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "events-exhibitions",
     intro:
       "A pop-up display sits between a roll-up banner and a fully built exhibition stand: bigger and more visually impactful than a single banner, but still packed into a case or two and set up without tools. It's the standard choice for a business that needs a real backdrop presence at trade shows without committing to a custom-built stand every time.",
@@ -3433,7 +3450,7 @@ const corePosts: BlogPost[] = [
       "Dye-sublimation vs direct fabric printing, and why fabric beats PVC for certain display jobs.",
     photoId: "fabric-printing-guide",
     readTime: "5 min read",
-    publishedAt: "2026-12-14",
+    publishedAt: "2026-09-12",
     relatedSectionSlug: "printing",
     intro:
       "Fabric has become the standard material behind tension-fabric display systems, step-and-repeat backdrops and premium exhibition graphics, chosen specifically for a smooth, matte, wrinkle-resistant finish that a rigid PVC banner can't match at the same size.",
@@ -3505,7 +3522,7 @@ const corePosts: BlogPost[] = [
       "Two fit-out quotes for the same square footage can differ by double. Here's what's usually driving the gap.",
     photoId: "office-fit-out-cost-guide-dubai",
     readTime: "8 min read",
-    publishedAt: "2026-12-21",
+    publishedAt: "2026-09-25",
     relatedSectionSlug: "fit-out",
     intro:
       "Ask three fit-out contractors to quote the same office and the numbers rarely land close together. That's not always one contractor overcharging or another underbidding, it's usually because each quote is scoped differently, one includes MEP and one doesn't, one assumes existing ceiling tiles are reusable and one doesn't, one allows for a mid-range finish and one for a premium one. Before comparing a single dirham figure, it helps to know which line items actually move the total.",
@@ -3577,7 +3594,7 @@ const corePosts: BlogPost[] = [
       "One plans the space. One builds it. Knowing where that line sits avoids the most common source of fit-out delays.",
     photoId: "fit-out-contractor-vs-interior-designer",
     readTime: "6 min read",
-    publishedAt: "2026-12-28",
+    publishedAt: "2026-09-25",
     relatedSectionSlug: "fit-out",
     intro:
       "The two terms get used almost interchangeably in casual conversation, and a business briefing its first fit-out project often assumes one company handles both roles by default. Sometimes that's true. Often it isn't, and the gap between the two is exactly where projects lose time: a beautiful design that the contractor can't build to budget, or a build that technically matches the drawings but misses the design intent because nobody on site fully understood it.",
@@ -3644,7 +3661,7 @@ const corePosts: BlogPost[] = [
       "Retail fit-out has less flexibility on timing than office fit-out, since rent and a fixed opening date are both running against it.",
     photoId: "retail-fit-out-timeline-guide",
     readTime: "7 min read",
-    publishedAt: "2027-01-04",
+    publishedAt: "2026-09-25",
     relatedSectionSlug: "fit-out",
     intro:
       "A retail fit-out runs against two clocks that an office fit-out doesn't: rent, which usually starts from lease signing regardless of whether the store is open, and a fixed opening date, if there's a launch campaign, a mall opening or a seasonal window already committed to. That makes sequencing, what has to happen before what, matter more here than almost anywhere else in a fit-out project.",
@@ -3712,7 +3729,7 @@ const corePosts: BlogPost[] = [
       "Fit-out approval isn't one step, it's several, and they run through different authorities depending on the emirate.",
     photoId: "dubai-fit-out-approval-process",
     readTime: "6 min read",
-    publishedAt: "2027-01-11",
+    publishedAt: "2026-09-25",
     relatedSectionSlug: "fit-out",
     intro:
       "Fit-out approval gets treated as a single checkbox more often than it should be. In practice it's several separate sign-offs, sometimes from different authorities, sometimes running in parallel and sometimes sequentially, and which ones apply depends on the emirate, the building type and whether the space sits inside a free zone, mall or standalone building.",
@@ -3780,7 +3797,7 @@ const corePosts: BlogPost[] = [
       "PPC and SEO solve different problems on different timelines. Here's how to decide which one a limited budget should go to first.",
     photoId: "google-ads-ppc-guide-uae",
     readTime: "7 min read",
-    publishedAt: "2027-01-18",
+    publishedAt: "2026-09-25",
     relatedSectionSlug: "social-media",
     intro:
       "\"Should we run Google Ads or just do SEO?\" is one of the most common questions from a business setting a digital budget for the first time, and it usually comes from treating the two as competing options rather than tools that solve different problems on different timelines. Understanding what each one actually does makes the budget decision a lot more straightforward.",
@@ -4331,7 +4348,7 @@ const corePosts: BlogPost[] = [
       "A wooden backdrop costs more and weighs more than fabric. Here's what that extra weight actually buys you.",
     photoId: "wooden-backdrops-guide",
     readTime: "6 min read",
-    publishedAt: "2027-01-25",
+    publishedAt: "2026-09-26",
     relatedSectionSlug: "events-exhibitions",
     intro:
       "Most event backdrops are fabric or PVC because they pack flat, ship light and go up fast. A wooden backdrop trades all three of those advantages for something fabric can't do: a genuinely rigid, dimensional structure that reads as permanent rather than printed. That trade-off only makes sense for specific briefs, and knowing which ones separates a backdrop that looks like an investment from one that just cost more than it needed to.",
@@ -4399,7 +4416,7 @@ const corePosts: BlogPost[] = [
       "A food kiosk and a retail kiosk look similar on a floor plan. What's behind the counter is a different build entirely.",
     photoId: "restaurant-mall-kiosk-guide",
     readTime: "6 min read",
-    publishedAt: "2027-02-01",
+    publishedAt: "2026-09-26",
     relatedSectionSlug: "events-exhibitions",
     intro:
       "\"Kiosk\" covers two genuinely different builds that happen to look similar from the mall walkway. A retail kiosk selling phone accessories or cosmetics and a food kiosk selling coffee or snacks both fit inside a similar footprint, but one needs plumbing and ventilation and the other doesn't, and that difference shapes the design, the approval process and the cost long before either one gets built.",
@@ -4460,7 +4477,7 @@ const corePosts: BlogPost[] = [
   },
   {
     slug: "acrylic-display-stands-guide",
-    title: "Acrylic display stands: tabletop, literature and product stands explained",
+    title: "How acrylic display stands are made: thickness and uses by stand type",
     metaDescription:
       "Acrylic display stands explained: how tabletop, literature and product stands are fabricated, material thickness by use case, and where each type is used.",
     category: "Signage",
@@ -4468,7 +4485,8 @@ const corePosts: BlogPost[] = [
       "The same acrylic fabrication process behind signage also builds the display stands sitting on the counter next to it.",
     photoId: "acrylic-display-stands-guide",
     readTime: "6 min read",
-    publishedAt: "2027-02-08",
+    publishedAt: "2026-09-26",
+    relatedTopics: ["acrylic-display-stands"],
     relatedSectionSlug: "signages",
     intro:
       "Acrylic display stands sit in the same fabrication category as acrylic signage, laser-cut, precision-finished plastic, but solve a different problem: holding, presenting or organising something on a counter or table rather than identifying a building or storefront. The types look simple, but material thickness and fabrication method both change depending on what the stand needs to hold and how much handling it'll see.",
@@ -4532,7 +4550,7 @@ const corePosts: BlogPost[] = [
       "Two line items on almost every fit-out quote that are easy to underscope: painting and carpentry.",
     photoId: "painting-carpentry-fitout-guide",
     readTime: "7 min read",
-    publishedAt: "2027-02-15",
+    publishedAt: "2026-09-26",
     relatedSectionSlug: "fit-out",
     intro:
       "Painting and carpentry show up as short line items on a fit-out quote, but each covers more ground than the name suggests, and both are common places for a quote to under-scope what a project actually needs. Knowing what's typically included, and what usually needs to be specified separately, avoids finding out mid-project that a feature wall or a reception desk was never actually priced in.",
@@ -4781,6 +4799,7 @@ const corePosts: BlogPost[] = [
     photoId: "corporate-gifts-budget-guide-uae",
     readTime: "7 min read",
     publishedAt: "2026-09-26",
+    relatedProducts: ["corporate-gifts-dubai", "corporate-gift-boxes-sets"],
     relatedSectionSlug: "gift-items",
     intro:
       "A per-person budget is usually set before the product is picked, not after, so the real question isn't \"what's a good corporate gift\" but \"what does AED 50 or AED 250 actually buy once branding and quantity are factored in.\" UAE promotional pricing generally falls into three market bands: roughly AED 10-50 for mass giveaways, AED 50-150 for mid-range gifts, and AED 150-500+ for luxury or executive gifts, with the branding method and order quantity moving a product up or down within its band. Exact pricing always depends on quantity and branding method, so treat the ranges below as planning guidance, not a quote.",
@@ -4890,6 +4909,12 @@ export const blogPosts: BlogPost[] = [...corePosts, ...guidePosts];
   for (const post of blogPosts) {
     if (seen.has(post.slug)) throw new Error(`Duplicate blog slug: ${post.slug}`);
     seen.add(post.slug);
+    for (const s of post.relatedProducts ?? []) {
+      if (!products.some((p) => p.slug === s)) throw new Error(`Blog ${post.slug} links to unknown product: ${s}`);
+    }
+    for (const s of post.relatedTopics ?? []) {
+      if (!topics.some((t) => t.slug === s)) throw new Error(`Blog ${post.slug} links to unknown topic: ${s}`);
+    }
   }
 }
 

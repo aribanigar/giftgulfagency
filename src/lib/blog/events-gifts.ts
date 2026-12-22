@@ -456,7 +456,7 @@ export const eventsGiftsPosts: BlogPost[] = [
   },
   {
     slug: "custom-neon-sign-guide",
-    title: "Custom LED neon signs: sizes, power and indoor vs outdoor",
+    title: "LED neon vs glass neon: sizes, power and outdoor waterproofing",
     metaDescription: "Custom LED neon sign guide: LED neon vs glass neon, sizes, acrylic backing styles, dimmers, power, and indoor vs outdoor waterproofing.",
     category: "Signage",
     excerpt: "What to decide when ordering a custom neon sign for a cafe, salon, office or event.",

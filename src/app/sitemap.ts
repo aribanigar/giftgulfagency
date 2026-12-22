@@ -20,20 +20,27 @@ const staticRoutePriority: Record<string, { changeFrequency: MetadataRoute.Sitem
   "/terms": { changeFrequency: "yearly", priority: 0.2 },
 };
 
+/**
+ * When the non-blog pages' content last changed. Bump this in the same commit
+ * as a real content change. It used to be `new Date()`, which told Google that
+ * all 340+ pages changed on every crawl; Google then learns to ignore lastmod
+ * for the whole site, and new or updated pages wait longer to be recrawled.
+ */
+const CONTENT_UPDATED = new Date("2026-12-14");
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
 
   const staticRoutes = Object.entries(staticRoutePriority).map(
     ([path, meta]) => ({
       url: `${siteConfig.url}${path}`,
-      lastModified: now,
+      lastModified: CONTENT_UPDATED,
       ...meta,
     }),
   );
 
   const sectionRoutes = sections.map((section) => ({
     url: `${siteConfig.url}/${section.slug}`,
-    lastModified: now,
+    lastModified: CONTENT_UPDATED,
     changeFrequency: "weekly" as const,
     priority: 0.9,
   }));
@@ -47,35 +54,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const locationRoutes = locations.map((location) => ({
     url: `${siteConfig.url}/locations/${location.slug}`,
-    lastModified: now,
+    lastModified: CONTENT_UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
 
   const productRoutes = products.map((product) => ({
     url: `${siteConfig.url}/${product.slug}`,
-    lastModified: now,
+    lastModified: CONTENT_UPDATED,
     changeFrequency: "weekly" as const,
     priority: 0.75,
   }));
 
   const topicRoutes = topics.map((topic) => ({
     url: `${siteConfig.url}/${topic.slug}`,
-    lastModified: now,
+    lastModified: CONTENT_UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));
 
   const topicCityRoutes = topicCityPairs().map(({ topicSlug, citySlug }) => ({
     url: `${siteConfig.url}/${topicSlug}/${citySlug}`,
-    lastModified: now,
+    lastModified: CONTENT_UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
 
   const placeRoutes = places.map((pl) => ({
     url: `${siteConfig.url}/locations/${pl.citySlug}/${pl.slug}`,
-    lastModified: now,
+    lastModified: CONTENT_UPDATED,
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));

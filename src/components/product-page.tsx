@@ -9,6 +9,7 @@ import { productsForSection, type Product } from "@/lib/products";
 import { topicsForSection } from "@/lib/topics";
 import { PageSidebar } from "@/components/sidebar/page-sidebar";
 import { serviceLinks } from "@/lib/related-links";
+import { blogPosts } from "@/lib/blog-data";
 
 export function ProductPage({ product }: { product: Product }) {
   const section = getSection(product.parentSection);
@@ -17,6 +18,7 @@ export function ProductPage({ product }: { product: Product }) {
   );
   const lower = product.name.toLowerCase();
   const sectionTopics = topicsForSection(product.parentSection);
+  const buyerGuides = blogPosts.filter((p) => p.relatedProducts?.includes(product.slug));
 
   return (
     <div>
@@ -59,6 +61,10 @@ export function ProductPage({ product }: { product: Product }) {
               <PageSidebar
                 quote={{ item: product.name, service: section?.name, source: `/${product.slug}` }}
                 groups={[
+                  {
+                    title: "Buyer's guides",
+                    links: buyerGuides.slice(0, 6).map((p) => ({ href: `/blog/${p.slug}`, title: p.title, meta: p.category })),
+                  },
                   {
                     title: section ? `${section.name} guides` : "Guides",
                     links: sectionTopics

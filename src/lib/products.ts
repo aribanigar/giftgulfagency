@@ -53,7 +53,7 @@ export const products: Product[] = [
     name: "Branded Apparel",
     parentSection: "printing",
     icon: Shirt,
-    primaryKeyword: "shirt printing",
+    primaryKeyword: "branded apparel",
     short: "Custom-printed T-shirts, polos, hoodies and uniforms for staff, events and merchandise.",
     metaDescription:
       "Custom T-shirt, polo, hoodie and uniform printing via DTF and screen printing, for staff, events and merchandise across the UAE and Qatar.",
@@ -654,15 +654,15 @@ export const products: Product[] = [
   },
   {
     slug: "printing-services-dubai",
-    name: "Printing Services",
+    name: "Same-Day & Offset Printing",
     parentSection: "printing",
     icon: Printer,
-    primaryKeyword: "printing shop",
+    primaryKeyword: "same day printing",
     short: "Same-day digital printing and higher-volume offset runs, for documents, photos and posters.",
     metaDescription:
       "Digital and offset printing services, same-day document and photo printing to high-volume offset runs, across the UAE and Qatar.",
     definition:
-      "Printing services covers the quick-turn side of the production floor: same-day digital printing for documents, photos and posters, alongside offset printing for higher-volume runs, both produced on the same equipment used for our large-format and specialty print work.",
+      "Same-day and offset printing covers the quick-turn side of the production floor: same-day digital printing for documents, photos and posters, alongside offset printing for higher-volume runs, both produced on the same equipment used for our large-format and specialty print work.",
     options: [
       "Same-day digital printing",
       "Offset printing for high-volume runs",
@@ -731,7 +731,7 @@ export const products: Product[] = [
   },
   {
     slug: "banners-rollups",
-    name: "Banners, Roll-Ups & Displays",
+    name: "Banner Printing & Displays",
     parentSection: "printing",
     icon: Flag,
     primaryKeyword: "banner printing",
@@ -846,39 +846,40 @@ export const products: Product[] = [
   },
   {
     slug: "flyer-brochure-printing",
-    name: "Flyer & Brochure Printing",
+    name: "Flyer & Leaflet Printing",
     parentSection: "printing",
     icon: FileText,
-    primaryKeyword: "printing brochures",
-    short: "Tri-fold brochures, flyers, leaflets and booklets, printed for marketing campaigns.",
+    primaryKeyword: "flyer printing",
+    short: "Flyers, leaflets and handouts printed for campaigns, launches and point of sale.",
     metaDescription:
-      "Custom tri-fold brochure, flyer, leaflet and booklet printing for marketing campaigns across the UAE and Qatar.",
+      "Flyer and leaflet printing in A4, A5 and DL, single or double sided, for campaigns, launches and point of sale across the UAE and Qatar.",
     definition:
-      "Flyer and brochure printing covers tri-fold and bi-fold brochures, flyers, leaflets and booklets, printed for a marketing campaign, product launch or point-of-sale material, at both same-week and bulk campaign quantities.",
+      "Flyer and leaflet printing covers flat, unfolded sheets handed out or mailed for a campaign, product launch, menu drop or point-of-sale offer: A5 and DL flyers, A4 leaflets and single-sheet handouts, printed single or double sided, at both same-week and bulk campaign quantities. Folded brochures and bound booklets are planned differently and are covered under brochure printing and book printing.",
     options: [
-      "Tri-fold & bi-fold brochures",
-      "Flyers & leaflets",
-      "Booklets & catalogues",
-      "Same-week turnaround",
+      "A5, A4 and DL flyers",
+      "Single and double-sided leaflets",
+      "Menu drops and door-to-door handouts",
+      "Point-of-sale and event handouts",
+      "Same-week short runs",
       "Bulk campaign runs",
     ],
     quickFacts: [
-      { label: "Typical output", value: "Tri-fold brochures, flyers, leaflets, booklets" },
-      { label: "Best for", value: "Marketing campaigns, product launches, point-of-sale material" },
+      { label: "Typical output", value: "A5, A4 and DL flyers and leaflets" },
+      { label: "Best for", value: "Campaigns, launches, menu drops, point-of-sale offers" },
       { label: "Order sizes", value: "Same-week short runs to bulk campaign quantities" },
     ],
     faqs: [
       {
-        q: "What fold options are available for brochures?",
-        a: "Tri-fold and bi-fold are the standard options, alongside flat flyers and stapled or perfect-bound booklets for longer content.",
+        q: "What is the difference between a flyer and a leaflet?",
+        a: "In practice the terms overlap: both are single, unfolded printed sheets. Flyers are usually A5 or DL and handed out for one offer or event; leaflets are often A4 and carry more detail. Once the sheet is folded into panels it is a brochure.",
       },
       {
-        q: "What's the minimum order for flyers or brochures?",
-        a: "Both short, same-week runs and bulk campaign quantities are handled. Share the quantity and target date when requesting a quote.",
+        q: "What's the minimum order for flyers?",
+        a: "Both short, same-week runs and bulk campaign quantities are handled. Share the size, quantity and target date when requesting a quote.",
       },
       {
-        q: "Can a brochure be printed to match our existing brand design?",
-        a: "Yes. Brochures, flyers and booklets are colour-matched against existing brand guidelines or supplied artwork.",
+        q: "Can flyers be printed to match our existing brand design?",
+        a: "Yes. Flyers and leaflets are colour-matched against existing brand guidelines or supplied artwork.",
       },
     ],
   },
