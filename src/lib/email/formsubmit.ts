@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site-config";
 // ("554 5.7.1 Outbound sending is disabled for this account").
 // The inbox must click FormSubmit's one-time "Activate Form" link; until then
 // every call answers success "false" with HTTP 200.
-const ENQUIRY_EMAIL = "arfatshah.qa@gmail.com";
+const ENQUIRY_EMAIL = "giftsgulfadvertising@gmail.com";
 
 export async function sendViaFormSubmit(
   lead: Lead,
