@@ -72,8 +72,8 @@ export default async function ContactPage() {
                 </li>
               </ul>
               <p className="mt-8 text-[15px] leading-relaxed text-ink/65">
-                Every request gets a reference number and a confirmation email,
-                and we reply with any questions or a quote.
+                Every request gets a reference number, and we reply with any
+                questions or a quote.
               </p>
             </aside>
             <div className="lg:col-span-7 lg:col-start-6">

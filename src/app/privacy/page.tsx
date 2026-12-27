@@ -66,8 +66,8 @@ export default async function PrivacyPage() {
             How it&apos;s stored
           </h2>
           <p className="mt-3">
-            Submissions are emailed to our team and to you as a confirmation
-            through our email provider, and stored securely to allow the team
+            Submissions are emailed to our team through a form delivery
+            service (FormSubmit) or our email provider, and stored securely to allow the team
             to follow up,
             and are kept only for as long as needed to respond to and
             resolve the enquiry.

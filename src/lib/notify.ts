@@ -1,3 +1,4 @@
+import { sendViaFormSubmit } from "@/lib/email/formsubmit";
 import { ADMIN_NOTIFY_EMAIL, sendEmail } from "@/lib/email/send";
 import {
   newEnquiryAdmin,
@@ -22,8 +23,24 @@ async function dispatch(
   };
 }
 
-/** New enquiry: alert the team inbox. Replies go straight to the customer. */
-export function notifyNewEnquiry(lead: Lead, opts: { inAdmin: boolean }) {
+/**
+ * New enquiry: alert the team inbox. Replies go straight to the customer.
+ * FormSubmit first; the Hostinger mailbox is the fallback.
+ */
+export async function notifyNewEnquiry(
+  lead: Lead,
+  opts: { inAdmin: boolean },
+): Promise<EmailEvent> {
+  const sent = await sendViaFormSubmit(lead);
+  if (sent.ok) {
+    return {
+      kind: "enquiry-admin",
+      to: "FormSubmit",
+      at: new Date().toISOString(),
+      ok: true,
+    };
+  }
+  console.error("[formsubmit failed]", lead.ref, sent.error);
   return dispatch("enquiry-admin", ADMIN_NOTIFY_EMAIL, newEnquiryAdmin(lead, opts), lead.email);
 }
 

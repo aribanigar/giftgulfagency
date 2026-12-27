@@ -77,7 +77,7 @@ export async function submitContactAction(
 
 /**
  * Save the enquiry as a lead when Redis is configured, then email it to the
- * team inbox (ADMIN_NOTIFY_EMAIL). It counts as received if either worked.
+ * team inbox (see notifyNewEnquiry). It counts as received if either worked.
  */
 async function saveAndNotify(data: NewLead): Promise<ContactResult> {
   if (!(await rateLimit("enquiry", 6, 60 * 60))) {
