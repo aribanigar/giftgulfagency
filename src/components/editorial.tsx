@@ -181,8 +181,10 @@ export function HairlineLinks({
 }) {
   return (
     <ul className="hairline border-t">
-      {items.map((item) => (
-        <li key={item.href + item.title} className="hairline border-b">
+      {/* Keys are serialized into the page's inline RSC data. Never build one from
+          href + text: Googlebot reads "/printingPrinting" as a link and reports a 404. */}
+      {items.map((item, i) => (
+        <li key={i} className="hairline border-b">
           <Link
             href={item.href}
             className="group flex items-center justify-between gap-6 py-6 transition-colors sm:py-7"

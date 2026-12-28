@@ -19,7 +19,7 @@ const primaryLinks = [
 // Every public page opens with a dark hero, so the header sits transparently
 // on top of it; admin and quote pages start plain, so they get a solid bar.
 function startsWithDarkHero(pathname: string) {
-  return !pathname.startsWith("/admin") && !pathname.startsWith("/quote");
+  return !pathname.startsWith("/admin") && !pathname.startsWith("/quote/");
 }
 
 export function Header() {

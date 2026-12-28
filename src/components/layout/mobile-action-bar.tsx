@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, Phone } from "lucide-react";
 
-const HIDDEN_ON = ["/admin", "/quote"];
+const HIDDEN_ON = ["/admin", "/quote/"];
 
 /**
  * Phone-only bar pinned to the bottom of the screen. On long pages the

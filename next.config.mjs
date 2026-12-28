@@ -46,6 +46,14 @@ const legacyRedirects = {
   "/blog/vat-on-corporate-gifts-uae": "/blog/vat-corporate-gifts-printing-uae",
 };
 
+// Hosts that src/proxy.ts folds onto the canonical one. Config redirects run
+// before the proxy, so without the host-aware rules below an old URL on one of
+// these hosts would hop twice (old path -> new path -> canonical host).
+const canonicalOrigin = new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.giftsgulfagency.com").origin;
+const aliasHosts = ["giftsgulfagency.com", "giftsgulfagency.vercel.app"].filter(
+  (host) => host !== new URL(canonicalOrigin).host,
+);
+
 /** Common guesses and old entry points. */
 const entryRedirects = {
   "/services": "/",
@@ -96,7 +104,7 @@ const nextConfig = {
       destination,
       permanent: true,
     }));
-    return [
+    const rules = [
       ...mapped,
       // /services/<old slug> resolves through the same map; anything else
       // under /services/ goes to the section with that slug.
@@ -104,6 +112,16 @@ const nextConfig = {
         .filter(([source]) => !source.startsWith("/blog/") && source.split("/").length === 2)
         .map(([source, destination]) => ({ source: `/services${source}`, destination, permanent: true })),
       { source: "/services/:slug", destination: "/:slug", permanent: true },
+    ];
+    return [
+      ...aliasHosts.flatMap((host) =>
+        rules.map((rule) => ({
+          ...rule,
+          has: [{ type: "host", value: host.replaceAll(".", "\\.") }],
+          destination: `${canonicalOrigin}${rule.destination}`,
+        })),
+      ),
+      ...rules,
     ];
   },
   images: {
