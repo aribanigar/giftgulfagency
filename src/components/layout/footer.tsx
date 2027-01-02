@@ -105,7 +105,7 @@ export async function Footer() {
           <div className="grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-4">
             <div className="col-span-2">
               <Link href="/" className="inline-flex items-center" aria-label="Gifts Gulf Advertising, home">
-                <Image src="/logo-white.png" alt="Gifts Gulf Advertising" width={1516} height={358} className="h-11 w-auto" />
+                <Image src="/logo-white-small.webp" alt="Gifts Gulf Advertising" width={407} height={96} className="h-11 w-auto" />
               </Link>
               <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/60">
                 Every brand touchpoint, one partner. Printing, signage, events,

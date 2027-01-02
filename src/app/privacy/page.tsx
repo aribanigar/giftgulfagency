@@ -20,7 +20,7 @@ export default async function PrivacyPage() {
       <PageHero
         size="md"
         crumbs={[{ name: "Home", href: "/" }, { name: "Privacy" }]}
-        eyebrow="Last updated: September 2026"
+        eyebrow="Last updated: January 2027"
         title="Privacy Policy"
       />
       <div className="bg-white py-20 sm:py-28">

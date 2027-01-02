@@ -14,6 +14,20 @@ import { siteConfig } from "@/lib/site-config";
 const CANONICAL_HOST = new URL(siteConfig.url).host;
 const REDIRECT_HOSTS = new Set(["giftsgulfagency.com", "giftsgulfagency.vercel.app"]);
 
+// Paths with no Markdown version: private areas, endpoints and legal pages.
+// Anything with a file extension (images, sitemap.xml) is skipped too.
+const HTML_ONLY = /^\/(admin|api|quote|mcp|md|privacy|terms|_next|\.well-known)(\/|$)|\.[a-z0-9]+$/i;
+
+/** True when the client lists text/markdown and doesn't prefer HTML over it. */
+function prefersMarkdown(accept: string | null) {
+  if (!accept?.includes("text/markdown")) return false;
+  const q = (type: string) => {
+    const entry = accept.split(",").map((s) => s.trim()).find((s) => s.split(";")[0].trim() === type);
+    return entry ? Number(/;\s*q=([\d.]+)/.exec(entry)?.[1] ?? 1) : 0;
+  };
+  return q("text/markdown") > 0 && q("text/markdown") >= q("text/html");
+}
+
 export function proxy(request: NextRequest) {
   // request.nextUrl.hostname reflects Next.js's internal request URL, not
   // necessarily the inbound Host header (confirmed to diverge under
@@ -26,6 +40,16 @@ export function proxy(request: NextRequest) {
     url.host = CANONICAL_HOST;
     url.port = "";
     return NextResponse.redirect(url, 308);
+  }
+
+  // Markdown for AI agents: /printing.md, or any page asked for as Markdown.
+  const { pathname } = request.nextUrl;
+  const mdFile = pathname.endsWith(".md") && !pathname.startsWith("/md/");
+  const page = !HTML_ONLY.test(pathname);
+  if (mdFile || (page && prefersMarkdown(request.headers.get("accept")))) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/md${mdFile ? pathname.slice(0, -3) : pathname === "/" ? "/index" : pathname}`;
+    return NextResponse.rewrite(url);
   }
 }
 

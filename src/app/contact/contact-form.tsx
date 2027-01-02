@@ -4,6 +4,7 @@ import { useActionState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { sections } from "@/lib/site-data";
 import { CONTACT_CITIES } from "@/lib/quick-quote";
+import { formTool } from "@/lib/agents/form-tool";
 import { submitContactAction, type ContactResult } from "./actions";
 
 const initialState: ContactResult | null = null;
@@ -95,7 +96,12 @@ export function ContactForm() {
   const today = new Date().toISOString().slice(0, 10);
 
   return (
-    <form action={formAction} data-enquiry-form className="flex flex-col gap-8">
+    <form
+      action={formAction}
+      data-enquiry-form
+      {...formTool("request_quote", "Fill in a detailed quote request for printing, signage, exhibition, packaging, gift or fit-out work. The visitor reviews it and sends it.")}
+      className="flex flex-col gap-8"
+    >
       <Group title="About you">
         <Field id="name" label="Full name" required>
           <input id="name" name="name" type="text" required autoComplete="name" className={inputClass} />

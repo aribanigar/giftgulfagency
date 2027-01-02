@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SectionVisual } from "@/components/section-visual";
+import { heroSources } from "@/lib/photos";
 import { cn } from "@/lib/utils";
 
 export type Crumb = { name: string; href?: string };
@@ -71,7 +72,7 @@ export function PageHero({
     >
       {hasPhoto ? (
         <>
-          <SectionVisual photos={photos!} />
+          <SectionVisual photos={photos!.map(heroSources)} />
           <div className="page-hero-shade absolute inset-0" />
         </>
       ) : null}

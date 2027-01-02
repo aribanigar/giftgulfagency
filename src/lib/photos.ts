@@ -1,3 +1,5 @@
+import localHeroIds from "@/lib/hero-photos.json";
+
 /**
  * Placeholder photography. Served from Cloudinary (CLOUDINARY_CLOUD_NAME env
  * var) when configured — cropped and capped server-side to the size each
@@ -12,6 +14,7 @@
  * Re-run scripts/upload-photos-to-cloudinary.mjs after replacing any file
  * in public/photos/.
  */
+const localHeroes = new Set<string>(localHeroIds);
 const CLOUD_NAME = process.env.CLOUDINARY_CLOUD_NAME;
 
 function cld(id: string, transform: string) {
@@ -32,6 +35,17 @@ export function heroPhoto(id: string, gravity: "auto" | "south" | "center" = "au
     cld(id, `c_fill,g_${gravity},ar_16:9,w_1920,q_auto,f_auto`) ??
     `/photos/${id}.jpg`
   );
+}
+
+/**
+ * Lighter versions of a hero photo, from its heroPhoto() URL: a tall crop for
+ * phones and a wide one for screens up to 1920px. Both are AVIF files on our
+ * own domain, made by scripts/build-hero-photos.mjs. A photo that hasn't been
+ * through the script yet has neither, and is shown from Cloudinary.
+ */
+export function heroSources(src: string): { src: string; phone?: string; wide?: string } {
+  const id = /\/gifts-gulf\/([^/]+)$/.exec(src)?.[1];
+  return id && localHeroes.has(id) ? { src, phone: `/hero/${id}.avif`, wide: `/hero/${id}-wide.avif` } : { src };
 }
 
 /** Small thumbnails — the portfolio grid, one per section. */
@@ -175,7 +189,7 @@ export const blogPhotoIds: Record<string, string> = {
   "google-ads-ppc-guide-uae": "blog-web-development",
   "corporate-gifts-budget-guide-uae": "gift-tumbler",
   "artwork-vector-file-guide": "printing-digital",
-  "gitex-global-2026-exhibition-checklist": "events-hall",
+  "gitex-global-exhibition-checklist": "events-hall",
   "diwali-corporate-gifting-guide": "gift-hamper",
   // No dedicated photography exists yet for a wooden backdrop specifically,
   // a restaurant/mall kiosk, or a carpentry workshop — each reuses the

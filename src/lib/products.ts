@@ -1146,7 +1146,7 @@ export const products: Product[] = [
     primaryKeyword: "clinic fit out dubai",
     short: "DHA-compliant fit-out for clinics, polyclinics and medical centres in Dubai, sequenced around the DM permit, DHA licence and DED trade licence.",
     metaDescription:
-      "Clinic fit-out in Dubai: DHA-compliant design, the DM-to-DHA-to-DED approval sequence, and 2026 minimum space standards for GP and specialist clinics.",
+      "Clinic fit-out in Dubai: DHA-compliant design, the DM-to-DHA-to-DED approval sequence, and current minimum space standards for GP and specialist clinics.",
     definition:
       "Clinic fit-out is the build-out of a medical facility's interior, reception, waiting area, consultation and treatment rooms, sterilisation and clinical waste storage, to a layout a DHA-approved engineering firm has designed and the Dubai Health Authority has reviewed before construction starts. It differs from a standard commercial fit-out in one key way: the sequence of approvals is fixed. The Dubai Municipality or Trakhees fit-out permit has to be issued before the DHA Healthcare Facility Licence application can go in through the Sheryan portal, and the DED medical trade licence can't be issued until the DHA licence clears, so a clinic can't open on a build-first, licence-later timeline the way a retail unit sometimes can.",
     options: [
@@ -1160,7 +1160,7 @@ export const products: Product[] = [
     quickFacts: [
       { label: "Approval sequence", value: "DM/Trakhees permit → DCD NOC → DHA licence (Sheryan) → DED trade licence" },
       { label: "Facility types", value: "GP clinics, specialist clinics, polyclinics, dental clinics" },
-      { label: "2026 minimum area", value: "GP clinic 50 sq m · specialist clinic 70 sq m (applications from 1 Mar 2026)" },
+      { label: "Minimum area", value: "GP clinic 50 sq m · specialist clinic 70 sq m (applications from 1 Mar 2026)" },
       { label: "Design requirement", value: "Layout must be prepared by a DHA-approved engineering firm" },
     ],
     faqs: [
@@ -1173,7 +1173,7 @@ export const products: Product[] = [
         a: "No. The architectural layout has to be prepared by a DHA-approved engineering firm and submitted for DHA review, covering reception, consultation rooms, treatment areas, sterilisation and clinical waste storage, before construction begins.",
       },
       {
-        q: "What's the minimum clinic size under DHA's 2026 standards?",
+        q: "What's the minimum clinic size under DHA's current standards?",
         a: "DHA raised its minimum space standards for applications submitted from 1 March 2026: a GP clinic now needs at least 50 sq m (up from 40 sq m) and a specialist clinic at least 70 sq m (up from 60 sq m). An existing licence isn't affected until it's renewed or the layout changes.",
       },
       {

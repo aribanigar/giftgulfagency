@@ -57,7 +57,9 @@ export function organizationSchema(settings?: SiteSettings) {
     : [];
   return {
     "@context": "https://schema.org",
-    "@type": "AdvertisingAgency",
+    // "Organization" is named as well because simpler parsers (AI-readiness
+    // scanners among them) don't know AdvertisingAgency is a subtype of it.
+    "@type": ["Organization", "AdvertisingAgency"],
     "@id": ORG_ID,
     name: siteConfig.name,
     legalName: siteConfig.legalName,
@@ -69,6 +71,8 @@ export function organizationSchema(settings?: SiteSettings) {
     // actual sections this site publishes.
     knowsAbout: sections.map((s) => s.name),
     areaServed: areaServed(),
+    ...(settings?.contactEmail ? { email: settings.contactEmail } : {}),
+    ...(settings?.contactPhone ? { telephone: settings.contactPhone } : {}),
     ...(settings?.contactEmail || settings?.contactPhone
       ? {
           contactPoint: {
@@ -93,7 +97,7 @@ export function websiteSchema() {
     name: siteConfig.name,
     url: siteConfig.url,
     description: siteConfig.description,
-    publisher: { "@id": ORG_ID },
+    publisher: organizationRef(),
     inLanguage: "en",
   };
 }

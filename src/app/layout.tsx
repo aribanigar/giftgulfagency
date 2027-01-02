@@ -10,6 +10,8 @@ import { siteConfig } from "@/lib/site-config";
 import { featurePhotos } from "@/lib/photos";
 import "./globals.css";
 import { MobileActionBar } from "@/components/layout/mobile-action-bar";
+import { WebMcp } from "@/components/web-mcp";
+import { sections } from "@/lib/site-data";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -82,15 +84,19 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${montserrat.variable} h-full antialiased`}
     >
+      <head>
+        <link rel="preconnect" href="https://res.cloudinary.com" />
+      </head>
       <body className="min-h-full flex flex-col bg-white text-ink">
+        <WebMcp />
         <Script
           src="https://analytics.ahrefs.com/analytics.js"
           data-key="0qOwcB159YH5QwCwk7F5rg"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
         <JsonLd data={organizationSchema(settings)} />
         <JsonLd data={websiteSchema()} />
-        <Header />
+        <Header services={sections.map(({ slug, name }) => ({ slug, name }))} />
         <main className="flex-1">{children}</main>
         <Footer />
         <MobileActionBar telHref={`tel:${settings.contactPhone.replace(/[^\d+]/g, "")}`} />

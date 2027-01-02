@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { submitQuickQuoteAction, type ContactResult } from "@/app/contact/actions";
 import { QUICK_QUOTE_CITIES } from "@/lib/quick-quote";
+import { formTool } from "@/lib/agents/form-tool";
 
 const input =
   "h-11 w-full border border-white/20 bg-white/5 px-3 text-base text-white lg:text-[15px] placeholder:text-white/40 outline-none transition-colors focus:border-brand-bright";
@@ -34,7 +35,12 @@ export function QuickQuoteForm({
   }
 
   return (
-    <form action={action} data-enquiry-form className="flex flex-col gap-3">
+    <form
+      action={action}
+      data-enquiry-form
+      {...formTool("request_quick_quote", "Fill in a short quote request: what is needed, quantity, city and contact details. The visitor reviews it and sends it.")}
+      className="flex flex-col gap-3"
+    >
       <input type="hidden" name="service" value={service ?? ""} />
       <input type="hidden" name="source" value={source} />
       <div aria-hidden className="hidden">

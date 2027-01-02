@@ -26,7 +26,7 @@ const staticRoutePriority: Record<string, { changeFrequency: MetadataRoute.Sitem
  * all 340+ pages changed on every crawl; Google then learns to ignore lastmod
  * for the whole site, and new or updated pages wait longer to be recrawled.
  */
-const CONTENT_UPDATED = new Date("2026-12-14");
+const CONTENT_UPDATED = new Date("2027-01-02");
 
 export default function sitemap(): MetadataRoute.Sitemap {
 
@@ -47,7 +47,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogRoutes = blogPosts.map((post) => ({
     url: `${siteConfig.url}/blog/${post.slug}`,
-    lastModified: new Date(post.publishedAt),
+    lastModified: new Date(post.updatedAt ?? post.publishedAt),
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));

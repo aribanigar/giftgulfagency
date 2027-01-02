@@ -3980,30 +3980,31 @@ const corePosts: BlogPost[] = [
   },
 
   {
-    slug: "gitex-global-2026-exhibition-checklist",
-    title: "GITEX Global 2026: an exhibition stand and event branding checklist",
+    slug: "gitex-global-exhibition-checklist",
+    title: "GITEX Global 2027: an exhibition stand and event branding checklist",
     metaDescription:
-      "GITEX Global 2026 runs 7-11 December at Dubai Exhibition Centre. A working-backward checklist for stand design, branding, print and on-site setup.",
+      "GITEX Global 2027 runs 6-9 December at Dubai Exhibition Centre. A working-backward checklist for stand design, branding, print and on-site setup.",
     category: "Events",
     excerpt:
-      "GITEX Global 2026 moves to a new venue for the first time in 45 years. A working-backward checklist for stand branding and on-site setup.",
-    photoId: "gitex-global-2026-exhibition-checklist",
+      "GITEX Global 2027 returns to Dubai Exhibition Centre, Expo City Dubai, on 6-9 December. A working-backward checklist for stand branding and on-site setup.",
+    photoId: "gitex-global-exhibition-checklist",
     readTime: "6 min read",
     publishedAt: "2026-09-26",
+    updatedAt: "2027-01-02",
     relatedSectionSlug: "events-exhibitions",
     intro:
-      "Quick answer: GITEX Global 2026 runs 7-11 December at Dubai Exhibition Centre, Expo City Dubai, the first time the show has left Dubai World Trade Centre in 45 years. With roughly 6,800 exhibitors and 200,000 visitors expected across 180+ countries, a stand needs its design, branding and print collateral locked well before the show floor opens, not the week of.",
+      "Quick answer: GITEX Global 2027 runs 6-9 December at Dubai Exhibition Centre, Expo City Dubai, the venue the show moved to in 2026 after more than four decades at Dubai World Trade Centre. At a show this size, a stand needs its design, branding and print collateral locked well before the show floor opens, not the week of.",
     sections: [
       {
-        heading: "What's changing at GITEX Global 2026",
+        heading: "What to know about the GITEX Global 2027 venue",
         blocks: [
           p(
-            "GITEX has run at Dubai World Trade Centre for over four decades. For 2026, the show moves to Dubai Exhibition Centre at Expo City Dubai, a newer, larger venue built for global-scale events. A new venue means new hall dimensions, new loading and rigging logistics, and, for exhibitors who've built stands at DWTC before, no assumption from a previous year's floor plan carries over automatically. Confirm hall, booth number and loading access directly with the organiser rather than working from memory of a past edition.",
+            "GITEX ran at Dubai World Trade Centre for over four decades before moving to Dubai Exhibition Centre at Expo City Dubai in 2026, and the 2027 show returns there. Hall dimensions, loading and rigging logistics differ from DWTC, so for exhibitors who built stands at the old venue, no assumption from an earlier floor plan carries over automatically. Confirm hall, booth number and loading access directly with the organiser rather than working from memory of a past edition.",
           ),
         ],
       },
       {
-        heading: "Working backward from 7 December",
+        heading: "Working backward from 6 December",
         blocks: [
           p(
             "Stand size and complexity set the real timeline, but as a general shape: 3D design and concept approval first, technical build drawings next, fabrication and branding print after drawings are signed off, then load-in and installation in the days immediately before the show opens. Corporate buyers and exhibitors typically need to commit to design 6-10 weeks out for anything beyond a simple shell-scheme booth, which puts late September and October as the realistic window to start a custom stand for this year's dates.",
@@ -4049,8 +4050,8 @@ const corePosts: BlogPost[] = [
     ],
     faqs: [
       {
-        q: "When is GITEX Global 2026 and where is it held?",
-        a: "GITEX Global 2026 runs from 7 to 11 December 2026 at Dubai Exhibition Centre, Expo City Dubai. This is the first year the show has moved away from Dubai World Trade Centre after more than four decades there.",
+        q: "When is GITEX Global 2027 and where is it held?",
+        a: "GITEX Global 2027 runs from 6 to 9 December 2027 at Dubai Exhibition Centre, Expo City Dubai. The show moved there in 2026 after more than four decades at Dubai World Trade Centre. Check the organiser's site before booking, as event dates can change.",
       },
       {
         q: "How far in advance should a GITEX stand be planned?",
@@ -4075,16 +4076,17 @@ const corePosts: BlogPost[] = [
     slug: "diwali-corporate-gifting-guide",
     title: "Diwali corporate gifting for UAE and Qatar businesses",
     metaDescription:
-      "Diwali 2026 falls on 8 November. A practical guide to Diwali corporate gifting timelines, gift formats and branding for UAE and Qatar businesses.",
+      "Diwali 2027 falls on 29 October. A practical guide to Diwali corporate gifting timelines, gift formats and branding for UAE and Qatar businesses.",
     category: "Gift Items",
     excerpt:
-      "Diwali 2026 falls on 8 November. What a corporate Diwali gift usually includes, and when to place the order.",
+      "Diwali 2027 falls on 29 October. What a corporate Diwali gift usually includes, and when to place the order.",
     photoId: "diwali-corporate-gifting-guide",
     readTime: "6 min read",
     publishedAt: "2026-09-26",
+    updatedAt: "2027-01-02",
     relatedSectionSlug: "gift-items",
     intro:
-      "Quick answer: Diwali 2026 falls on Sunday 8 November, with the wider festival spanning 6-10 November. Corporate Diwali gifting is a genuine seasonal peak across the UAE and Qatar given the size of the South Asian workforce and business community in both markets, and orders should be placed by mid-to-late October to allow time for sourcing, branding and delivery before the date.",
+      "Quick answer: Diwali 2027 falls on Friday 29 October, with the wider festival spanning 27-31 October. Corporate Diwali gifting is a genuine seasonal peak across the UAE and Qatar given the size of the South Asian workforce and business community in both markets, and orders should be placed by early-to-mid October to allow time for sourcing, branding and delivery before the date.",
     sections: [
       {
         heading: "Why Diwali matters for corporate gifting in the Gulf",
@@ -4125,19 +4127,19 @@ const corePosts: BlogPost[] = [
         heading: "Timeline: when to order",
         blocks: [
           p(
-            "With Diwali falling on 8 November 2026, mid-to-late October is a realistic order-by point for bulk hampers and personalised items, allowing time for sourcing, UV printing or personalisation, and delivery across multiple sites or departments before the festival week. Smaller, simpler orders can move faster, but a hamper involving sourced items, packaging and printed branding needs that lead time to avoid a rushed, visibly last-minute result.",
+            "With Diwali falling on 29 October 2027, early-to-mid October is a realistic order-by point for bulk hampers and personalised items, allowing time for sourcing, UV printing or personalisation, and delivery across multiple sites or departments before the festival week. Smaller, simpler orders can move faster, but a hamper involving sourced items, packaging and printed branding needs that lead time to avoid a rushed, visibly last-minute result.",
           ),
         ],
       },
     ],
     faqs: [
       {
-        q: "When is Diwali 2026?",
-        a: "Diwali 2026 falls on Sunday 8 November, with the broader festival period running from 6 to 10 November.",
+        q: "When is Diwali 2027?",
+        a: "Diwali 2027 falls on Friday 29 October, with the broader festival period running from 27 to 31 October.",
       },
       {
         q: "When should Diwali corporate gifts be ordered?",
-        a: "Mid-to-late October is a realistic order-by point for bulk hampers or personalised items, allowing time for sourcing, branding and delivery before the festival week in early November.",
+        a: "Early-to-mid October is a realistic order-by point for bulk hampers or personalised items, allowing time for sourcing, branding and delivery before the festival week in late October.",
       },
       {
         q: "What's a typical Diwali corporate gift?",
@@ -4165,6 +4167,7 @@ const corePosts: BlogPost[] = [
     photoId: "vat-corporate-gifts-printing-uae",
     readTime: "6 min read",
     publishedAt: "2026-09-26",
+    updatedAt: "2027-01-02",
     relatedSectionSlug: "gift-items",
     intro:
       "UAE VAT on corporate gifts and printing sits at the standard 5% rate. Gifts to the same person are excluded from the deemed-supply rule only if their total value stays under AED 500 over a rolling 12 months; go over that, and output VAT is due even though no cash changed hands. Printing and signage invoices follow standard VAT rules, with a full tax invoice required once a VAT-registered customer's order exceeds AED 10,000.",
@@ -4173,7 +4176,7 @@ const corePosts: BlogPost[] = [
         heading: "What VAT rate applies to corporate gifts and printing in the UAE?",
         blocks: [
           p(
-            "The standard UAE VAT rate is 5%, confirmed for 2026 with no change to the rate itself, and it applies to almost everything a procurement or admin team buys for a gifting or print campaign: mugs, apparel, bags, banners, signage and packaging all sit under the standard rate rather than a zero-rated or exempt category.",
+            "The standard UAE VAT rate is 5%, unchanged for 2027, and it applies to almost everything a procurement or admin team buys for a gifting or print campaign: mugs, apparel, bags, banners, signage and packaging all sit under the standard rate rather than a zero-rated or exempt category.",
           ),
         ],
       },
@@ -4216,7 +4219,7 @@ const corePosts: BlogPost[] = [
         heading: "Does the same VAT treatment apply to orders in Qatar?",
         blocks: [
           p(
-            "No, not yet. Qatar has not implemented VAT as of late 2026, so Qatar-based orders for corporate gifts, printing and signage carry no VAT charge, and none of the AED 500 deemed-supply logic applies there. Qatar has approved draft e-invoicing legislation, generally the groundwork regional authorities put in place before a VAT launch, so this is worth rechecking before assuming it stays this way through 2027.",
+            "No, not yet. Qatar has not implemented VAT as of January 2027, so Qatar-based orders for corporate gifts, printing and signage carry no VAT charge, and none of the AED 500 deemed-supply logic applies there. Qatar has approved draft e-invoicing legislation, generally the groundwork regional authorities put in place before a VAT launch, so this is worth rechecking before assuming it stays this way for the rest of 2027.",
           ),
         ],
       },
@@ -4244,7 +4247,7 @@ const corePosts: BlogPost[] = [
       },
       {
         q: "Is VAT charged on corporate gifts and printing orders in Qatar?",
-        a: "Not currently. Qatar has not implemented VAT as of 2026, so no VAT applies to gifts, printing or signage orders delivered there, unlike in the UAE where the 5% rate and AED 500 gift threshold apply.",
+        a: "Not currently. Qatar has not implemented VAT as of January 2027, so no VAT applies to gifts, printing or signage orders delivered there, unlike in the UAE where the 5% rate and AED 500 gift threshold apply.",
       },
       {
         q: "Does Gifts Gulf provide VAT invoices for corporate orders?",
@@ -4257,22 +4260,23 @@ const corePosts: BlogPost[] = [
     slug: "national-day-decoration-signage-dubai",
     title: "UAE National Day Decoration and Signage for Offices and Storefronts",
     metaDescription:
-      "UAE National Day decoration and signage for 2026: flags, banners, illuminated signs and window film, and when to order for 2 December.",
+      "UAE National Day decoration and signage for 2027: flags, banners, illuminated signs and window film, and when to order for 2 December.",
     category: "Seasonal",
     excerpt:
       "Flags, banners, illuminated signage and window film for 2 December, and the order-by date that keeps a storefront from scrambling in late November.",
     photoId: "national-day-decoration-signage-dubai",
     readTime: "6 min read",
     publishedAt: "2026-09-26",
+    updatedAt: "2027-01-02",
     relatedSectionSlug: "signages",
     intro:
-      "UAE National Day falls on Wednesday, 2 December 2026, with Qatar National Day following on 18 December. Storefront and office decoration for the day runs on printing and signage lead times, not party-supply stock, so flags, banners, illuminated signage and window film need to be briefed by early-to-mid November to avoid the capacity crunch that hits the trade in the final two weeks before the date.",
+      "UAE National Day falls on Thursday, 2 December 2027, with Qatar National Day following on 18 December. Storefront and office decoration for the day runs on printing and signage lead times, not party-supply stock, so flags, banners, illuminated signage and window film need to be briefed by early-to-mid November to avoid the capacity crunch that hits the trade in the final two weeks before the date.",
     sections: [
       {
         heading: "When should National Day decoration and signage be ordered?",
         blocks: [
           p(
-            "UAE National Day (2 December 2026, a Wednesday) and Qatar National Day (18 December 2026, a Friday) both draw on the same printing and fabrication capacity that every other business in the market is booking at once. Corporate buyers ordering illuminated signage, large-format banners or window film should brief the job 4 to 6 weeks ahead, by early-to-mid November for the UAE date, since production and, for illuminated pieces, any approval steps need that runway.",
+            "UAE National Day (2 December 2027, a Thursday) and Qatar National Day (18 December 2027, a Saturday) both draw on the same printing and fabrication capacity that every other business in the market is booking at once. Corporate buyers ordering illuminated signage, large-format banners or window film should brief the job 4 to 6 weeks ahead, by early-to-mid November for the UAE date, since production and, for illuminated pieces, any approval steps need that runway.",
           ),
         ],
       },
@@ -4315,12 +4319,12 @@ const corePosts: BlogPost[] = [
     ],
     faqs: [
       {
-        q: "When is UAE National Day in 2026?",
-        a: "Wednesday, 2 December 2026, marking the UAE's 55th National Day, with 2-3 December observed as the public holiday.",
+        q: "When is UAE National Day in 2027?",
+        a: "Thursday, 2 December 2027, marking the UAE's 56th National Day, with 2-3 December observed as the public holiday.",
       },
       {
-        q: "When is Qatar National Day in 2026?",
-        a: "Friday, 18 December 2026, marking Qatar's national unification day.",
+        q: "When is Qatar National Day in 2027?",
+        a: "Saturday, 18 December 2027, marking Qatar's national unification day.",
       },
       {
         q: "How far ahead should storefront decoration be ordered for National Day?",

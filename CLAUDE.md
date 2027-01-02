@@ -46,7 +46,11 @@ Almost all content is **typed data in `src/lib/`**, rendered by a few shared pag
 
 ### Photos
 
-`src/lib/photos.ts` builds Cloudinary URLs (`gifts-gulf/<id>`, cropped/sized per use, `f_auto,q_auto`) when `CLOUDINARY_CLOUD_NAME` is set, else falls back to `/photos/<id>.jpg`. Next image optimization is off (`unoptimized: true`) because Cloudinary already optimizes. A photo id must exist both in `public/photos/` and on Cloudinary, so upload after adding/replacing a file. `blogPhotoIds` maps blog slugs to photos; Pixabay sources are recorded in `scripts/pixabay-photo-credits.json`.
+`src/lib/photos.ts` builds Cloudinary URLs (`gifts-gulf/<id>`, cropped/sized per use, `f_auto,q_auto`) when `CLOUDINARY_CLOUD_NAME` is set, else falls back to `/photos/<id>.jpg`. `src/lib/image-loader.ts` is the `next/image` loader: it asks Cloudinary for the width each screen needs. Hero photos are also served as small AVIFs from `public/hero/` (phone and wide crops) because the hero is the largest paint; run `node scripts/build-hero-photos.mjs` after uploading a new photo. A photo id must exist both in `public/photos/` and on Cloudinary, so upload after adding/replacing a file. `blogPhotoIds` maps blog slugs to photos; Pixabay sources are recorded in `scripts/pixabay-photo-credits.json`.
+
+### AI agents
+
+`src/lib/agents/pages.ts` turns the same typed data into Markdown, and feeds `/llms.txt`, `<any page>.md` (also served for `Accept: text/markdown`, rewritten in `src/proxy.ts` to `/md/...`), and the read-only MCP server at `/mcp`. Tools are defined once in `agents/tools.ts` and used by both MCP and the in-browser WebMCP script (`components/web-mcp.tsx`). New data entries appear in all of them automatically. Nothing agent-facing submits a quote. `robots.txt` is a route handler because it needs a `Content-Signal` line.
 
 ### Leads, quotes and admin (Upstash Redis)
 

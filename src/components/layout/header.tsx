@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
-import { sections } from "@/lib/site-data";
 import { cn } from "@/lib/utils";
 
 const primaryLinks = [
@@ -22,7 +21,9 @@ function startsWithDarkHero(pathname: string) {
   return !pathname.startsWith("/admin") && !pathname.startsWith("/quote/");
 }
 
-export function Header() {
+// `services` comes in as a prop: importing site-data here would ship every
+// service's full copy to the browser on every page.
+export function Header({ services }: { services: { slug: string; name: string }[] }) {
   const pathname = usePathname() ?? "/";
   const overlay = startsWithDarkHero(pathname);
   const [open, setOpen] = useState(false);
@@ -62,10 +63,10 @@ export function Header() {
           >
             <Link href="/" className="flex shrink-0 items-center" aria-label="Gifts Gulf Advertising, home" onClick={close}>
               <Image
-                src={solid ? "/logo.png" : "/logo-white.png"}
+                src={solid ? "/logo-small.webp" : "/logo-white-small.webp"}
                 alt="Gifts Gulf Advertising"
-                width={1516}
-                height={358}
+                width={407}
+                height={96}
                 priority
                 className="h-9 w-auto max-w-none sm:h-10"
               />
@@ -83,7 +84,7 @@ export function Header() {
                 </Link>
                 <div className="invisible absolute left-1/2 top-full w-[34rem] -translate-x-1/2 pt-0 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                   <ul className="grid grid-cols-2 gap-x-8 bg-night p-7 text-white shadow-2xl">
-                    {sections.map((s) => (
+                    {services.map((s) => (
                       <li key={s.slug}>
                         <Link
                           href={`/${s.slug}`}
@@ -130,7 +131,7 @@ export function Header() {
         <div className="fixed inset-0 z-[60] overflow-y-auto bg-night text-white lg:hidden">
           <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 sm:px-8">
             <Link href="/" onClick={close} aria-label="Gifts Gulf Advertising, home">
-              <Image src="/logo-white.png" alt="Gifts Gulf Advertising" width={1516} height={358} className="h-9 w-auto" />
+              <Image src="/logo-white-small.webp" alt="Gifts Gulf Advertising" width={407} height={96} className="h-9 w-auto" />
             </Link>
             <button type="button" aria-label="Close menu" onClick={close} className="inline-flex h-11 w-11 items-center justify-center">
               <X className="h-7 w-7" strokeWidth={1.5} />
@@ -139,7 +140,7 @@ export function Header() {
           <nav className="mx-auto max-w-7xl px-5 pb-16 pt-6 sm:px-8">
             <p className="eyebrow eyebrow-bright mb-3">Services</p>
             <ul className="mb-10">
-              {sections.map((s) => (
+              {services.map((s) => (
                 <li key={s.slug} className="border-b border-white/10">
                   <Link href={`/${s.slug}`} onClick={close} className="block py-3.5 text-lg">
                     {s.name}

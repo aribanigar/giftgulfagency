@@ -39,6 +39,8 @@ const legacyRedirects = {
   "/blog/diwali-corporate-gifts-uae": "/blog/diwali-corporate-gifting-guide",
   "/blog/fit-out-handover-snagging-checklist": "/fit-out",
   "/blog/folding-carton-vs-rigid-box": "/custom-printed-boxes",
+  // Year-free slug, so the guide can be refreshed every year.
+  "/blog/gitex-global-2026-exhibition-checklist": "/blog/gitex-global-exhibition-checklist",
   "/blog/qatar-national-day-corporate-gifts": "/blog/national-day-gift-guide",
   "/blog/qatar-national-day-corporate-gifts-doha": "/blog/national-day-gift-guide",
   "/blog/vat-on-corporate-gifts-and-printing-uae": "/blog/vat-corporate-gifts-printing-uae",
@@ -94,9 +96,28 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Puts the CSS in the page itself, so the first paint needs no second request.
+  experimental: { inlineCss: true },
   poweredByHeader: false,
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/hero/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
+      // Points AI agents at the machine-readable versions of the site (RFC 8288).
+      {
+        source: "/",
+        headers: [
+          {
+            key: "Link",
+            value: [
+              '</llms.txt>; rel="describedby"; type="text/plain"',
+              '</index.md>; rel="alternate"; type="text/markdown"',
+              '</.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"',
+            ].join(", "),
+          },
+        ],
+      },
+    ];
   },
   async redirects() {
     const mapped = Object.entries({ ...legacyRedirects, ...entryRedirects }).map(([source, destination]) => ({
@@ -131,9 +152,12 @@ const nextConfig = {
         hostname: "res.cloudinary.com",
       },
     ],
-    // Photos are served from Cloudinary (f_auto,q_auto), which already
-    // returns optimized bytes, so skip Next's Image Optimization on top.
-    unoptimized: true,
+    // Cloudinary does the resizing: the loader asks it for the width each
+    // screen needs, so phones don't download desktop-sized photos.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: [480, 640, 750, 828, 1080, 1280, 1536, 1920],
+    imageSizes: [160, 256, 384],
   },
 };
 

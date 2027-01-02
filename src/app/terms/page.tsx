@@ -20,7 +20,7 @@ export default async function TermsPage() {
       <PageHero
         size="md"
         crumbs={[{ name: "Home", href: "/" }, { name: "Terms" }]}
-        eyebrow="Last updated: September 2026"
+        eyebrow="Last updated: January 2027"
         title="Terms of Use"
       />
       <div className="bg-white py-20 sm:py-28">
